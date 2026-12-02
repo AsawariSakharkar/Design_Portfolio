@@ -391,10 +391,9 @@ window.SITE_CONTENT = {
     aboutImage: "assets/images/portrait/Group 19.png",
     aboutImageAlt: "Portrait of Asawari",
     paragraphs: [
-      "I’m an information and UX designer who started out as an engineer. I studied Electronics Engineering, then spent two years as a UI developer building e-learning modules for pharmaceutical clients. That’s where I learned how products get built, how much detail goes into making complex content clear, and why a design has to work across devices and users, not just look good in a mockup.",
-      "I’m now pursuing my Master of Design in Information Design & Data Visualization at MIT Institute of Design, where I focus on turning complex information into experiences people can understand and act on.",
-      "My process starts with people. I use interviews, diary studies, and usability testing to find out what’s actually happening before I decide what to design. I map journeys and structure information so the logic is sound, then prototype and test until the design holds up. Because I’ve written front-end code myself, I design with implementation in mind and can talk to developers in their own terms.",
-      "I bring a researcher’s curiosity, a systems-thinker’s structure, and a developer’s practicality to every project.",
+      "I'm an information designer finishing my master's at MIT Institute of Design in Pune. Before that I spent two years as a UI developer building e-learning modules for pharmaceutical companies, so I've lived on both sides of the design-to-code handoff.",
+      "That's kind of my thing now; I design interfaces and I can also build them, which means fewer things get lost in translation.",
+      "Lately I've been focused on how you structure complex information so people can actually act on it, especially in high-stakes contexts like emergency response or regulated industries. I'm looking for roles where that combination of design thinking and front-end ability is actually valued, not just nice-to-have.",
     ],
     booksHeading: "Books that I have read and loved",
     subheading: "Outfit that speak my style and personality",
