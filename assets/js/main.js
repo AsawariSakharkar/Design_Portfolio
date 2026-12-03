@@ -300,6 +300,7 @@
     }
 
     var tabs = [
+      { id: "all", label: "All" },
       { id: "ux", label: "UX" },
       { id: "ui", label: "UI" },
       { id: "dv", label: "Research & Data Visualization" },
@@ -312,7 +313,7 @@
       var tabId = "project-tab-" + tab.id;
       var panelId = "project-panel-" + tab.id;
       var count = projects.filter(function (project) {
-        return project.category === tab.id;
+        return tab.id === "all" || project.category === tab.id;
       }).length;
       tabButton.type = "button";
       tabButton.id = tabId;
@@ -327,6 +328,7 @@
     });
 
     projects.forEach(function (project, index) {
+      cardsByCategory.all.push(renderProject(project, index));
       cardsByCategory[project.category].push(renderProject(project, index));
     });
 
