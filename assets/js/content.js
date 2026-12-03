@@ -70,8 +70,14 @@ window.SITE_CONTENT = {
     // accent:true renders the outlined pill style ("And an outfit planner").
     tags: [
       { label: "User Research", group: "Research & Discovery" },
-      { label: "Behavioural Psychology", group: "Research & Discovery" },
       { label: "Accessibility", group: "Research & Discovery" },
+      { label: "User Interviews", group: "Research & Discovery" },
+      { label: "Contextual Inquiry", group: "Research & Discovery" },
+      { label: "Desk Research", group: "Research & Discovery" },
+      { label: "Affinity & Journey Mapping", group: "Research & Discovery" },
+      { label: "Behavioural Research", group: "Research & Discovery" },
+      { label: "Insight Synthesis", group: "Research & Discovery" },
+      { label: "Problem Framing", group: "Research & Discovery" },
       { label: "UX Design", group: "Experience Design" },
       { label: "UI Design", group: "Experience Design" },
       { label: "Design Strategy", group: "Experience Design" },
