@@ -5,27 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="../assets/css/styles.css">
 <title>The House of Belonging — ADHD ecosystem map (top view)</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F8EFDE;--pn:#FFF9EE;--ink:#5A3628;--mut:#8A6A56;--ln:#E6D6BA;--ac:#A9501B;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#FAF8F3;--pn:#FFFFFF;--ink:#3E2A22;--mut:#6B574C;--ln:#E6DED2;--ac:#3E2A22;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif}
 main{--gp:clamp(14px,1.8vw,24px);--pw:clamp(280px,26vw,340px);max-width:1320px;margin:0 auto;padding:clamp(12px,2vw,28px) clamp(14px,3vw,40px);min-height:100vh;box-sizing:border-box;display:flex;flex-direction:column}
 .project-page > main{padding-top:clamp(5rem,8vw,6rem)}
-h1{font:700 clamp(20px,2.6vw,26px)/1.15 Georgia,serif;margin:0 0 4px}
+h1{font:700 clamp(20px,2.6vw,26px)/1.15 "EditorialNew",Georgia,serif;margin:0 0 4px}
 .sub{color:var(--mut);margin:0 0 12px;max-width:70ch;font-size:14px;line-height:1.35}
 .chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:clamp(10px,1.4vw,16px)}
 .chips button{font:inherit;font-size:14px;padding:8px 16px;border-radius:99px;border:1.5px solid var(--ln);background:var(--pn);color:var(--ink);cursor:pointer}
-.chips button.on{background:var(--ac);border-color:var(--ac);color:#F8EFDE;font-weight:600}
+.chips button.on{background:var(--ac);border-color:var(--ac);color:#FAF8F3;font-weight:600}
+.chips button i,.how i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;border:1px solid #3E2A22}
+#rv{border-style:dashed}
+.how{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:12px 16px;margin-bottom:14px;font-size:14px}.how p{margin:0 0 8px}.how ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;margin:0;padding:0}.how li{display:flex;align-items:center}.how svg{width:34px;height:8px;aspect-ratio:auto;margin-left:8px;display:inline-block}
+.badge{display:inline-block;font-size:12px;padding:2px 10px;border-radius:99px;border:1px dashed var(--mut);color:var(--mut);margin-bottom:12px}
 .grid{display:flex;align-items:flex-start;gap:var(--gp);container-type:normal}
 @media(max-width:820px){main{height:auto;min-height:100dvh}.grid{flex-direction:column;container-type:normal;flex:none}.stage{width:100%!important}.panel{flex:none;max-width:none;max-height:none;align-self:stretch;overflow:visible}}
 @media(max-width:480px){.chips{gap:8px}.chips button{padding:7px 12px;font-size:13px}.zo{top:8px;right:8px;padding:5px 12px;font-size:13px}}
-.stage{background:#9CC3C2;border-radius:16px;overflow:hidden;border:1px solid var(--ln);box-shadow:0 8px 30px rgba(90,54,40,.2)}
+.stage{background:#BDE3F5;border-radius:16px;overflow:hidden;border:1px solid var(--ln);box-shadow:0 4px 20px rgba(62,42,34,.06)}
+.panel,.how{box-shadow:0 4px 20px rgba(62,42,34,.06)}
 svg{display:block;width:100%;height:auto;aspect-ratio:800/600}
 .z{cursor:pointer;outline:none}
-.z:hover>.fl,.z:focus-visible>.fl{filter:brightness(1.15)}
+g[data-p]:hover{filter:drop-shadow(0 0 5px #fff)}
+.z:hover>.fl,.z:focus-visible>.fl{filter:brightness(1.04)}
 .panel{background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:clamp(14px,1.6vw,22px);flex:1;min-width:0;max-width:440px;overflow:visible;align-self:flex-start;max-height:none;font-size:15px;line-height:1.5}
 .k{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ac);font-weight:700}
-.panel h2{font:700 21px/1.2 Georgia,serif;margin:2px 0 10px}
+.panel h2{font:700 21px/1.2 "EditorialNew",Georgia,serif;margin:2px 0 10px}
 .panel p{margin:0 0 10px}.mut{color:var(--mut)}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
 .tags span{font-size:13px;padding:3px 10px;border-radius:99px;border:1px solid var(--ln)}
@@ -49,9 +56,10 @@ g[data-p]{cursor:pointer}g[data-p]:hover .pr,g[data-p].on .pr{stroke-opacity:.9}
 <main id="case-main">
 <h1>The House of Belonging</h1>
 <p class="sub">A top-view floor plan of a person with ADHD’s ecosystem — closeness drawn as rooms. Tap a room to step inside.</p>
+<section class="how" aria-label="How to read the colours"><p><strong>How to read the map:</strong> warmer rooms mean closer relationships, cooler rooms mean more distance. Colour shows closeness; the dots in the side panel show mask effort. Line styles appear when you hover or tap a person.</p><p><strong>Who is a caregiver?</strong> Anyone, such as a parent, friend or co-worker. Mask effort decides it, not the title: the less someone has to mask around them, the closer that person moves.</p><ul><li><i style="background:#FFC4AE"></i><span><b>Bedroom</b>: I can be myself</span><svg viewBox="0 0 34 8" aria-hidden="true"><line x1="2" y1="4" x2="32" y2="4" stroke="#7A2E14" stroke-width="3" stroke-linecap="round" stroke-dasharray="0"/></svg></li><li><i style="background:#FFE08A"></i><span><b>Hall</b>: I mask to keep this</span><svg viewBox="0 0 34 8" aria-hidden="true"><line x1="2" y1="4" x2="32" y2="4" stroke="#644500" stroke-width="3" stroke-linecap="round" stroke-dasharray="9 6"/></svg></li><li><i style="background:#BFE3B4"></i><span><b>Lobby</b>: I play a role</span><svg viewBox="0 0 34 8" aria-hidden="true"><line x1="2" y1="4" x2="32" y2="4" stroke="#2F4D34" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 7"/></svg></li><li><i style="background:#BDE3F5"></i><span><b>Outside</b>: We don’t know each other</span><svg viewBox="0 0 34 8" aria-hidden="true"><line x1="2" y1="4" x2="32" y2="4" stroke="#23445A" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9"/></svg></li></ul></section>
 <div class="chips" id="chips"></div>
 <div class="grid">
-<div class="stage"><svg id="svg" viewBox="0 0 800 600" role="img" aria-label="Top-view floor plan: bedroom, hall, lobby and outside"></svg><button class="zo" id="zo" aria-label="Zoom out to the whole house">− Zoom out</button></div>
+<div class="stage"><svg id="svg" viewBox="-27 -5 854 640" role="img" aria-label="Top-view floor plan: bedroom, hall, lobby and outside"></svg><button class="zo" id="zo" aria-label="Zoom out to the whole house">− Zoom out</button></div>
 <aside class="panel" id="panel" aria-live="polite"></aside>
 </div>
 </main>
@@ -59,81 +67,97 @@ g[data-p]{cursor:pointer}g[data-p]:hover .pr,g[data-p].on .pr{stroke-opacity:.9}
 <script src="../assets/js/icons.js"></script>
 <script src="../assets/js/header.js"></script>
 <script>
-const K='#5A3628',svg=document.getElementById('svg');
+const K='#B7A397',svg=document.getElementById('svg');
 const D={
-overview:{vb:[0,0,800,600]},
-bedroom:{vb:[240,180,320,240],n:4,k:'Closest · 2–3 people',t:'The Bedroom',w:['Caregiver 1','Caregiver 2','Caregiver 3'],m:'Fully unmasked',b:'The person with ADHD is completely at ease here. Restlessness, tangents and “weirdness” are met with acceptance, so nothing has to be hidden or managed.',y:'Deep bonds form with a chosen few — built on shared experience and on the other person accepting who they really are.',c:'#F0BFA5'},
-hall:{vb:[120,90,560,420],n:3,k:'Close · everyday life',t:'The Hall',w:['Parents','Siblings','Pets'],m:'Masked to sustain the bond',b:'These people are woven into daily life, so the person with ADHD wears a mask — hiding true feelings and softening their real self to keep the relationship steady.',y:'The closeness is real but conditional. The effort of masking is the cost of staying connected.',c:'#EADBB9'},
-lobby:{vb:[20,15,760,570],n:2,k:'Occasional · formal',t:'The Lobby',w:['Teachers','Relatives','Neighbours','Co-workers','Classmates'],m:'Formal, coming and going',b:'People pass through in a formal setting. Interactions are role-based — student, employee, neighbour — and rarely reach the person underneath.',y:'Without the experience of being accepted, these ties stay shallow however often they meet.',c:'#B4C8AE'},
-outside:{vb:[0,0,800,600],n:1,k:'Distant · beyond the house',t:'Outside',w:['Strangers','Public spaces','Online world'],m:'Distant',b:'Everyone beyond the front door: passing contact with no shared history and no real exchange of selves.',y:'The edge of the map — the world the person moves through, but rarely lets in.',c:'#9CC3C2'}
+overview:{vb:[-27,-5,854,640]},
+bedroom:{vb:[240,168,320,240],n:4,k:'Closest · 2–3 people',t:'The Bedroom',w:['Caregiver 1','Caregiver 2','Caregiver 3'],m:'Fully unmasked',b:'A caregiver is not a fixed relationship. It can be a parent, friend, co-worker or anyone else around whom mask effort drops to zero. The person with ADHD is completely at ease here. Restlessness, tangents and “weirdness” are met with acceptance, so nothing has to be hidden or managed.',y:'Deep bonds form with a chosen few — built on shared experience and on the other person accepting who they really are.',c:'#FFC4AE'},
+hall:{vb:[120,90,560,420],n:3,k:'Close · everyday life',t:'The Hall',w:['Parents','Siblings','Pets'],m:'Masked to sustain the bond',b:'These people are woven into daily life, so the person with ADHD wears a mask — hiding true feelings and softening their real self to keep the relationship steady.',y:'The closeness is real but conditional. The effort of masking is the cost of staying connected.',c:'#FFE08A'},
+lobby:{vb:[20,15,760,570],n:2,k:'Occasional · formal',t:'The Lobby',w:['Teachers','Relatives','Neighbours','Co-workers','Classmates'],m:'Formal, coming and going',b:'People pass through in a formal setting. Interactions are role-based — student, employee, neighbour — and rarely reach the person underneath.',y:'Without the experience of being accepted, these ties stay shallow however often they meet.',c:'#BFE3B4'},
+outside:{vb:[-27,-5,854,640],n:1,k:'Distant · beyond the house',t:'Outside',w:['Strangers','Public spaces','Online world'],m:'Distant',b:'Everyone beyond the front door: passing contact with no shared history and no real exchange of selves.',y:'The edge of the map — the world the person moves through, but rarely lets in.',c:'#BDE3F5'}
 };
-const txt=(x,y,s,sz=11,w=500,a='middle',c='#F8EFDE')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${sz}" font-weight="${w}" fill="${c}" stroke="${K}" stroke-width="3" paint-order="stroke" font-family="Segoe UI,system-ui,sans-serif">${s}</text>`;
+const txt=(x,y,s,sz=11,w=500,a='middle',c='#3E2A22')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${sz}" font-weight="${w}" fill="${c}" font-family="DM Sans,system-ui,sans-serif">${s}</text>`;
 const rect=(x,y,w,h,f,r=2,sw=2)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${K}" stroke-width="${sw}"/>`;
-function fig(x,y,col,lab,o={}){const s=o.s||1;return `<g data-p="${lab}" data-x="${x}" data-y="${y}" transform="translate(${x} ${y}) scale(${s})" opacity="${o.op||1}"><title>${lab}</title><circle class="pr" r="26" fill="none" stroke="#F8EFDE" stroke-width="2" stroke-opacity="0" stroke-dasharray="4 3"/>`+
-(o.glow?`<circle r="46" fill="#BE8A2E" opacity=".4"/><circle r="36" fill="#BE8A2E" opacity=".85"/><circle r="26" fill="#F8EFDE" opacity=".85"/>`:'')+
-(o.ring?`<circle r="22" fill="none" stroke="#F8EFDE" stroke-dasharray="3 3" opacity=".6"/>`:'')+
-`<ellipse cy="3" rx="16" ry="8" fill="${col}" stroke="${K}" stroke-width="2"/><circle r="9" fill="#3b2b24" stroke="${K}" stroke-width="2"/><circle cx="2" cy="2" r="4" fill="#F8EFDE" opacity=".9"/>`+
-`${o.tb?`<g class="tb" transform="scale(${1/s})"><rect x="-36" y="${-50*s}" width="72" height="17" rx="8.5" fill="#F8EFDE" stroke="${K}" stroke-width="1.5"/><text y="${-38*s}" text-anchor="middle" font-size="9.5" font-weight="600" fill="${K}" font-family="Segoe UI,system-ui,sans-serif">${o.tb}</text></g>`:''}<g transform="scale(${1/s})">${txt(0,(o.ly||26)*s,lab,o.fs||11,o.fw||500,'middle',o.tc)}</g></g>`}
-function pet(x,y,lab){return `<g data-p="${lab}" data-x="${x}" data-y="${y}" transform="translate(${x} ${y})"><title>${lab}</title><circle class="pr" r="26" fill="none" stroke="#F8EFDE" stroke-width="2" stroke-opacity="0" stroke-dasharray="4 3"/><path d="M-14 2Q-26 4-24 -8" fill="none" stroke="#BE8A2E" stroke-width="4" stroke-linecap="round"/><ellipse rx="15" ry="9" fill="#BE8A2E" stroke="${K}" stroke-width="2"/><circle cx="14" cy="0" r="8" fill="#BE8A2E" stroke="${K}" stroke-width="2"/><circle cx="14" cy="-7" r="3" fill="#8B3F20" stroke="${K}" stroke-width="1.2"/><circle cx="14" cy="7" r="3" fill="#8B3F20" stroke="${K}" stroke-width="1.2"/>${txt(0,32,lab,11,500,'middle',TC.hall)}</g>`}
-function plant(x,y,c='#4E5C37'){let s=`<circle cx="${x}" cy="${y}" r="13" fill="#8B3F20" stroke="${K}" stroke-width="2"/>`;for(let i=0;i<6;i++)s+=`<ellipse cx="${x}" cy="${y-11}" rx="5" ry="12" transform="rotate(${i*60+15} ${x} ${y})" fill="${c}" stroke="${K}" stroke-width="1.6"/>`;return s+`<circle cx="${x}" cy="${y}" r="4" fill="#758B74" stroke="${K}" stroke-width="1.2"/>`}
-function tree(x,y){return `<circle cx="${x}" cy="${y}" r="24" fill="#4E5C37" stroke="${K}" stroke-width="2.5"/><circle cx="${x-6}" cy="${y-6}" r="10" fill="#758B74" opacity=".7"/>`}
+const tag=(y,l,c,me)=>{const w=l.length*6.1+30;return `<rect x="${-w/2}" y="${y}" width="${w}" height="20" rx="10" fill="${me?'#3E2A22':'#FFFFFF'}" stroke="${me?'#3E2A22':'#E0D5C8'}" filter="url(#sh)"/><circle cx="${-w/2+11}" cy="${y+10}" r="4.5" fill="${me?'#FF8A3D':((LOOK[l]||[])[3]||'#E0A100')}"/><text x="7" y="${y+14}" text-anchor="middle" font-size="10.5" font-weight="600" fill="${me?'#FFFFFF':'#3E2A22'}" font-family="DM Sans,system-ui,sans-serif">${l}</text>`};
+const LOOK={'Person with ADHD':['#F2B58F','#3B2417','curly','#FF8A3D','joy'],'Caregiver 1':['#C98A63','#2B1B14','bun','#F0603F','smile'],'Caregiver 2':['#F4C7A1','#8A4B22','short','#E8487A','smile'],'Caregiver 3':['#8D5A3C','#1F140F','curly','#F28C28','smile'],'Parent':['#D79B72','#3A2418','bun','#E0A100','flat'],'Parent2':['#B97C55','#4A4A4A','short','#D98200','flat'],'Sibling':['#E8B48C','#5B3320','long','#C99400','flat'],'Teachers':['#F1C6A3','#6B6B6B','bun','#2E9E5B','flat'],'Relatives':['#A86F4B','#241610','long','#1F8F6A','flat'],'Neighbours':['#E4AD84','#A0522D','short','#4C9A2A','flat'],'Classmates':['#7C4E35','#17100C','curly','#16877A','flat'],'Co-workers':['#F6CFB0','#2F2A28','short','#3C7D3F','flat'],'Strangers':['#D8A47F','#37302C','short','#2779BD','flat'],'Public spaces':['#9A6446','#1C120D','long','#4B6FD0','flat'],'Online world':['#F0C29E','#4B3A8C','curly','#7B5CC8','flat']};
+let parents=0;
+function face(lab){const key=lab==='Parent'&&parents++?'Parent2':lab;const [skin,hair,st,bg,m]=LOOK[key];
+const back=st==='long'?`<path d="M-12 8Q-15 -17 0 -17T12 8Z" fill="${hair}"/>`:st==='bun'?`<circle cy="-15" r="5.5" fill="${hair}"/>`:'';
+const top=st==='curly'?[[-8,-9],[-4,-13],[2,-14],[7,-11],[9,-6],[-10,-4]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4.6" fill="${hair}"/>`).join(''):`<path d="M-10 -3Q-11 -15 0 -14T10 -3Q4 -4 2 -9Q-3 -4 -10 -3Z" fill="${hair}"/>`;
+const mouth=m==='joy'?'<path d="M-4 1Q0 8 4 1Z" fill="#7A2E24"/>':m==='smile'?'<path d="M-3.5 2Q0 6 3.5 2" fill="none" stroke="#5A2A1E" stroke-width="1.4" stroke-linecap="round"/>':'<path d="M-3 3H3" stroke="#5A2A1E" stroke-width="1.4" stroke-linecap="round"/>';
+return `<circle r="21" fill="${bg}" stroke="#FFFFFF" stroke-width="3" filter="url(#sh)"/><clipPath id="c${key.replace(/\W/g,'')}"><circle r="19.5"/></clipPath><g clip-path="url(#c${key.replace(/\W/g,'')})">${back}<path d="M-16 22Q-14 8 0 9T16 22Z" fill="#FFF6E8"/><rect x="-3.5" y="4" width="7" height="8" fill="${skin}"/><circle cy="-2" r="10" fill="${skin}"/>${top}<circle cx="-3.8" cy="-2" r="1.5" fill="#2A1A12"/><circle cx="3.8" cy="-2" r="1.5" fill="#2A1A12"/><circle cx="-6" cy="2" r="2" fill="#F0706A" opacity=".45"/><circle cx="6" cy="2" r="2" fill="#F0706A" opacity=".45"/>${mouth}</g>`}
+function fig(x,y,col,lab,o={}){const s=o.s||1,me=lab==='Person with ADHD';return `<g data-p="${lab}" data-x="${x}" data-y="${y}" transform="translate(${x} ${y})"><title>${lab}</title>`+
+(o.glow?`<circle r="42" fill="#E9A93A" opacity=".35"/><circle r="32" fill="#E9A93A" opacity=".8"/>`:'')+
+`<g transform="scale(${me?1.32:1.12})"><circle class="pr" r="26" fill="none" stroke="#3E2A22" stroke-width="2.5" stroke-opacity="0" stroke-dasharray="4 3"/>${face(lab)}</g>`+
+tag(me?33:27,lab,col,me)+
+(o.tb?`<g class="tb"><rect x="-44" y="-43" width="88" height="19" rx="9.5" fill="#FFFFFF" stroke="#3E2A22" stroke-width="1.5"/><text y="-30" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3E2A22">${o.tb}</text></g>`:'')+`</g>`}
+function pet(x,y,lab){const c=TC.hall;return `<g data-p="${lab}" data-x="${x}" data-y="${y}" transform="translate(${x} ${y})"><title>${lab}</title><circle class="pr" r="26" fill="none" stroke="#3E2A22" stroke-width="2.5" stroke-opacity="0" stroke-dasharray="4 3"/><circle r="23" fill="#FFB020" stroke="#FFFFFF" stroke-width="3" filter="url(#sh)"/><g fill="#5A3210"><ellipse cy="5" rx="8" ry="7"/><circle cx="-10" cy="-3" r="3.5"/><circle cx="-4" cy="-9" r="3.5"/><circle cx="4" cy="-9" r="3.5"/><circle cx="10" cy="-3" r="3.5"/></g>${tag(27,lab,c)}</g>`}
+function plant(x,y){let s='';for(let i=0;i<5;i++)s+=`<ellipse cx="${x}" cy="${y-8}" rx="5" ry="9" transform="rotate(${i*72} ${x} ${y})" fill="#4E9E68"/>`;return s+`<circle cx="${x}" cy="${y}" r="4" fill="#D9C3B2"/>`}
+function tree(x,y){return `<circle cx="${x}" cy="${y}" r="22" fill="#5FAE7A"/><circle cx="${x-5}" cy="${y-5}" r="11" fill="#8CCB9C"/>`}
 function lights(x1,x2,y){const p=[];for(let i=0;i<=10;i++){const t=i/10;p.push([x1+(x2-x1)*t,y+Math.sin(t*Math.PI)*10])}return `<polyline points="${p.join(' ')}" fill="none" stroke="${K}" stroke-width="1.3"/>`+p.map(q=>`<circle cx="${q[0]}" cy="${q[1]+3}" r="3.2" fill="#F8EFDE" stroke="${K}" stroke-width="1"/>`).join('')}
-function door(x1,x2,y,col){const w=x2-x1;return `<rect x="${x1}" y="${y-6}" width="${w}" height="12" fill="${col}"/><path d="M${x1} ${y}V${y-w}" stroke="#F8EFDE" stroke-width="2.5" stroke-linecap="round"/><path d="M${x1} ${y-w}A${w} ${w} 0 0 1 ${x2} ${y}" fill="none" stroke="#F8EFDE" stroke-width="1.2" stroke-dasharray="3 3" opacity=".6"/>`}
-function zone(id,r,fill,inner){return `<g class="z" data-z="${id}" tabindex="0" role="button" aria-label="${D[id].t}"><rect class="fl" x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" rx="6" fill="${fill}" stroke="${K}" stroke-width="8"/>${inner}</g>`}
-const TP={bedroom:'#A9501B',hall:'#1D4350',lobby:'#6F3330',outside:'#4E5C37'};
-const TC={bedroom:'#F0C070',hall:'#8FC7C9',lobby:'#E8B79F',outside:'#B5CBB1'};
-const lab=(x,y,s,c)=>txt(x,y,s,13,700,'start',c);
-const defs=`<defs>
-<pattern id="pt" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#B4C8AE"/><path d="M0 0H40V40" fill="none" stroke="#A0B79B" stroke-width="1.5"/></pattern>
-<pattern id="ph" width="48" height="90" patternUnits="userSpaceOnUse"><rect width="48" height="90" fill="#EADBB9"/><path d="M0 0V90M24 0V90M0 45H24M24 20H48M24 70H48" fill="none" stroke="#D8C59F" stroke-width="1.4"/></pattern></defs>`;
+function door(x1,x2,y,col){const w=x2-x1;return `<rect x="${x1}" y="${y-6}" width="${w}" height="12" fill="${col}"/><path d="M${x1} ${y}V${y-w}" stroke="#A8938A" stroke-width="1.5" stroke-linecap="round"/><path d="M${x1} ${y-w}A${w} ${w} 0 0 1 ${x2} ${y}" fill="none" stroke="#A8938A" stroke-width="1" stroke-dasharray="3 3" opacity=".6"/>`}
+function zone(id,r,fill,inner){return `<g class="z" data-z="${id}" tabindex="0" role="button" aria-label="${D[id].t}"><rect class="fl" x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" rx="14" fill="${fill}" stroke="${id==='outside'?'none':'#A8938A'}" stroke-width="3"/>${inner}</g>`}
+const TP={bedroom:'#7A2E14',hall:'#644500',lobby:'#2F4D34',outside:'#23445A'};
+const TC={bedroom:'#7A2E14',hall:'#644500',lobby:'#2F4D34',outside:'#23445A'};
+const lab=()=>'';
+const defs=`<defs><filter id="sh" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#3E2A22" flood-opacity=".14"/></filter><pattern id="pb" width="90" height="36" patternUnits="userSpaceOnUse"><rect width="90" height="36" fill="#FFC4AE"/><path d="M0 0H90M0 18H90M30 0V18M72 18V36" fill="none" stroke="#F7AE95" stroke-width=".8"/></pattern><pattern id="ph" width="90" height="36" patternUnits="userSpaceOnUse"><rect width="90" height="36" fill="#FFE08A"/><path d="M0 0H90M0 18H90M30 0V18M72 18V36" fill="none" stroke="#F5CF6C" stroke-width=".8"/></pattern><pattern id="pt" width="32" height="32" patternUnits="userSpaceOnUse"><rect width="32" height="32" fill="#BFE3B4"/><path d="M0 0H32V32" fill="none" stroke="#AAD49E" stroke-width=".8"/></pattern></defs>`;
+/* furniture helpers */
+const W='#C2AFA3';
+const box=(x,y,w,h,f,r=4)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${W}" stroke-width="1.2"/>`;
+const disc=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${W}" stroke-width="1.2"/>`;
+const wall=d=>`<path d="${d}" fill="none" stroke="${W}" stroke-width="9" stroke-linecap="square"/>`;
+const win=(x,y,w,h)=>box(x,y,w,h,'#FAF8F3',0)+(w>h?`<path d="M${x} ${y+h/2}h${w}" stroke="${W}"/>`:`<path d="M${x+w/2} ${y}v${h}" stroke="${W}"/>`);
+const chair=(x,y)=>disc(x,y,13,'#E8E2D8')+disc(x,y,8,'#F6F2EA');
+const sofa=(x,y,w,h)=>box(x,y,w,h,'#7FB59A',10)+(w>h?[0,1,2].map(i=>box(x+5+i*(w-10)/3,y+7,(w-10)/3-3,h-12,'#A3CFB8',5)):[0,1,2].map(i=>box(x+7,y+5+i*(h-10)/3,w-12,(h-10)/3-3,'#A3CFB8',5))).join('');
 /* outside */
-const out=tree(28,150)+tree(28,450)+tree(772,150)+tree(772,450)+tree(772,40)+lab(20,590,'OUTSIDE',TC.outside)+
-fig(190,574,'#1D4350','Strangers',{op:.85,ly:20,s:.85,tc:TC.outside})+fig(400,574,'#1D4350','Public spaces',{op:.85,ly:20,s:.85,tc:TC.outside})+fig(650,574,'#1D4350','Online world',{op:.85,ly:20,s:.85,tc:TC.outside});
+const out=box(368,550,64,90,'#E8E2D8',0)+tree(28,150)+tree(28,450)+tree(772,150)+tree(772,450)+tree(772,40)+lab(20,590,'OUTSIDE',TC.outside)+
+fig(190,580,'#23445A','Strangers',{op:.85,ly:20,s:.85,tc:TC.outside})+fig(560,580,'#23445A','Public spaces',{op:.85,ly:20,s:.85,tc:TC.outside})+fig(690,580,'#23445A','Online world',{op:.85,ly:20,s:.85,tc:TC.outside});
 /* lobby */
 const lob=lab(60,40,'LOBBY',TC.lobby)+
-`<rect x="200" y="45" width="70" height="10" fill="#F8EFDE" stroke="${K}" stroke-width="2"/><rect x="530" y="45" width="70" height="10" fill="#F8EFDE" stroke="${K}" stroke-width="2"/>`+
-door(360,440,550,'#9CC3C2')+plant(100,520)+plant(700,100)+
-fig(110,230,'#4A2A3C','Teachers',{ring:1,tc:TC.lobby,tb:'holding back'})+fig(110,390,'#4A2A3C','Relatives',{ring:1,tc:TC.lobby,tb:'holding back'})+fig(400,88,'#4A2A3C','Neighbours',{ring:1,tc:TC.lobby,tb:'holding back'})+fig(690,230,'#4A2A3C','Classmates',{ring:1,tc:TC.lobby,tb:'holding back'})+fig(690,390,'#4A2A3C','Co-workers',{ring:1,tc:TC.lobby,tb:'holding back'});
+box(85,70,105,28,'#EFE9DF',12)+box(575,70,115,28,'#E9B98F')+[598,623,648,670].map(x=>disc(x,84,7,'#F7F2E8')).join('')+box(360,515,80,28,'#7FB59A',2)+box(560,505,120,28,'#EFE9DF',12)+plant(100,100+30)+
+plant(100,520)+plant(700,100)+
+fig(110,230,'#2F4D34','Teachers',{ring:1,tc:TC.lobby,tb:'holding back'})+fig(110,390,'#2F4D34','Relatives',{ring:1,tc:TC.lobby,tb:'holding back'})+fig(400,74,'#2F4D34','Neighbours',{ring:1,tc:TC.lobby,tb:'holding back'})+fig(690,230,'#2F4D34','Classmates',{ring:1,tc:TC.lobby,tb:'holding back'})+fig(690,390,'#2F4D34','Co-workers',{ring:1,tc:TC.lobby,tb:'holding back'});
 /* hall */
-const hal=lab(160,116,'HALL',TC.hall)+door(440,500,475,'#B4C8AE')+plant(185,445)+
-`<circle cx="590" cy="300" r="26" fill="#6F3330" stroke="${K}" stroke-width="2"/><circle cx="590" cy="300" r="17" fill="#D69F85"/>`+
-fig(215,235,'#1D4350','Parent',{mask:1,tc:TC.hall,tb:'worried'})+fig(215,340,'#1D4350','Parent',{mask:1,tc:TC.hall,tb:'exhausted'})+fig(350,440,'#1D4350','Sibling',{mask:1,tc:TC.hall,tb:'misunderstood'})+pet(590,300,'Pet');
+const hal=lab(160,116,'HALL',TC.hall)+box(238,150,25,0,'none')+box(250,133,150,28,'#EFE9DF',2)+disc(280,147,8,'#D9D0C3')+disc(305,147,8,'#D9D0C3')+box(350,138,36,18,'#DCE7EA')+box(168,205,92,170,'#F7F2E8',3)+sofa(167,207,28,164)+box(235,262,24,52,'#E6DACB',12)+chair(258,447)+chair(312,447)+`<ellipse cx="285" cy="447" rx="24" ry="19" fill="#E9DCCB" stroke="${W}"/>`+box(606,140,26,90,'#EFE9DF',2)+disc(619,163,8,'#D9D0C3')+disc(619,200,8,'#D9D0C3')+plant(185,445)+
+`<circle cx="590" cy="300" r="26" fill="#EFE1D8" stroke="${K}" stroke-width="2"/><circle cx="590" cy="300" r="17" fill="#F7EEE8"/>`+
+fig(215,235,'#644500','Parent',{mask:1,tc:TC.hall,tb:'worried'})+fig(215,340,'#644500','Parent',{mask:1,tc:TC.hall,tb:'exhausted'})+fig(576,405,'#644500','Sibling',{mask:1,tc:TC.hall,tb:'misunderstood'})+pet(590,300,'Pet');
 /* bedroom */
-let books='';['#8B3F20','#BE8A2E','#758B74','#A9501B','#F8EFDE','#6F3330','#1D4350'].forEach((c,i)=>books+=`<rect x="506" y="${230+i*12}" width="16" height="9" fill="${c}" stroke="${K}" stroke-width="1"/>`);
-let rug=rect(292,300,100,80,'#A9501B',3)+[316,340,364].map(y=>`<path d="M296 ${y-14}H388" stroke="#BE8A2E" stroke-width="2.5"/>`).join('');
-const bed=lab(270,186,'BEDROOM',TC.bedroom)+door(300,350,405,'#EADBB9')+
-`<rect x="266" y="250" width="10" height="60" fill="#F8EFDE" stroke="${K}" stroke-width="2"/><rect x="262" y="244" width="18" height="10" fill="#8B3F20" stroke="${K}" stroke-width="1.5"/>`+
-rug+rect(322,212,30,30,'#5A3628',3)+`<circle cx="337" cy="227" r="14" fill="#F8EFDE" opacity=".45"/><circle cx="337" cy="227" r="7" fill="#F8EFDE" stroke="${K}" stroke-width="1.5"/>`+
-rect(355,210,130,140,'#D5C3A1',8)+rect(355,262,130,88,'#1D4350',6)+rect(365,218,50,30,'#F8EFDE',8)+rect(425,218,50,30,'#F8EFDE',8)+`<path d="M355 262H485" stroke="#2a1c17" stroke-width="3"/>`+
-rect(502,225,22,95,'#5A3628',2)+books+plant(509,386)+
-`<circle cx="498" cy="338" r="5" fill="#F8EFDE" stroke="${K}" stroke-width="1.5"/><ellipse cx="500" cy="352" rx="8" ry="4" fill="#6F3330" stroke="${K}" stroke-width="1.5"/>`+
-lights(285,515,203)+
-fig(325,340,'#8B3F20','Caregiver 1',{tc:TC.bedroom})+fig(462,366,'#8B3F20','Caregiver 2',{tc:TC.bedroom})+fig(385,374,'#8B3F20','Caregiver 3',{ly:24,tc:TC.bedroom})+
-fig(420,278,'#A9501B','Person with ADHD',{s:1.3,glow:1,fw:700,ly:28,tc:TC.bedroom});
+let books='';['#F26B4E','#F5B731','#3FA37C','#E8638C','#FFF4DC','#8C6BC8','#3E8FD0'].forEach((c,i)=>books+=`<rect x="506" y="${230+i*12}" width="16" height="9" rx="2" fill="${c}"/>`);
+let rug=rect(292,300,100,80,'#F7EEE6',3)+[316,340,364].map(y=>`<path d="M296 ${y-14}H388" stroke="#FFC4AE" stroke-width="2.5"/>`).join('');
+const bed=lab(270,186,'BEDROOM',TC.bedroom)+
+
+rug+rect(322,212,30,30,'#E9B98F',6)+`<circle cx="337" cy="227" r="14" fill="#F8EFDE" opacity=".45"/><circle cx="337" cy="227" r="7" fill="#F8EFDE" stroke="${K}" stroke-width="1.5"/>`+
+rect(355,210,130,140,'#E8DCCD',8)+rect(355,262,130,88,'#7FB59A',6)+rect(365,218,50,30,'#F8EFDE',8)+rect(425,218,50,30,'#F8EFDE',8)+`<path d="M355 262H485" stroke="#FAF8F3" stroke-width="6"/>`+
+rect(502,225,22,95,'#EFE6DC',4)+books+
+`<circle cx="498" cy="338" r="5" fill="#F8EFDE" stroke="${K}" stroke-width="1.5"/><ellipse cx="500" cy="352" rx="8" ry="4" fill="#EFE1D8" stroke="${K}" stroke-width="1.5"/>`+
+
+fig(310,326,'#7A2E14','Caregiver 1',{tc:TC.bedroom})+fig(485,350,'#7A2E14','Caregiver 2',{tc:TC.bedroom})+fig(397,358,'#7A2E14','Caregiver 3',{ly:24,tc:TC.bedroom})+
+fig(420,258,'#3E2A22','Person with ADHD',{s:1.3,glow:1,fw:700,ly:28,tc:'#3E2A22'});
 svg.innerHTML=defs+
-zone('outside',[0,0,800,600],'#9CC3C2',out)+
+zone('outside',[-30,-10,860,660],'#BDE3F5',out)+
 zone('lobby',[60,50,680,500],'url(#pt)',lob)+
 zone('hall',[160,125,480,350],'url(#ph)',hal)+
-zone('bedroom',[270,195,260,210],'#F0BFA5',bed)+'<g id="bl" pointer-events="none"></g>';
+zone('bedroom',[270,195,260,210],'url(#pb)',bed)+`<g pointer-events="none">${win(55,280,10,70)+win(735,280,10,70)+win(240,45,90,10)+win(480,45,90,10)+win(155,260,10,70)+win(635,350,10,70)+win(400,120,80,10)+door(360,440,550,'#BFE3B4')+door(440,500,475,'#BFE3B4')+'<rect x="300" y="399" width="50" height="12" fill="#FFE08A"/>'}</g>`+'<g id="bl" pointer-events="none"></g>';
+/* room badges */
+svg.insertAdjacentHTML('beforeend','<g pointer-events="none">'+[['LOBBY',74,39,'lobby'],['HALL',174,114,'hall'],['BEDROOM',284,184,'bedroom'],['OUTSIDE',20,598,'outside']].map(([t,x,y,z])=>{const w=t.length*10+26;return `<rect x="${x}" y="${y}" width="${w}" height="23" rx="11.5" fill="${TP[z]}" stroke="#FFFFFF" stroke-width="2"/><text x="${x+w/2}" y="${y+16}" text-anchor="middle" font-size="12.5" font-weight="700" letter-spacing="1.2" fill="#FFFFFF" font-family="DM Sans,system-ui,sans-serif">${t}</text>`}).join('')+'</g>');
 /* UI */
 const panel=document.getElementById('panel'),chips=document.getElementById('chips');
-chips.innerHTML=[['overview','Overview'],['bedroom','Bedroom'],['hall','Hall'],['lobby','Lobby'],['outside','Outside']].map(([k,v])=>`<button data-z="${k}">${v}</button>`).join('')+`<button id="rv" aria-pressed="false" style="margin-left:auto">Reveal true self</button>`;
+chips.innerHTML=[['overview','Overview'],['bedroom','Bedroom'],['hall','Hall'],['lobby','Lobby'],['outside','Outside']].map(([k,v])=>`<button data-z="${k}">${D[k].c&&k!=='overview'?`<i style="background:${D[k].c}"></i>`:''}${v}</button>`).join('')+`<button id="rv" aria-pressed="false" style="margin-left:auto">◐ Reveal true self</button>`;
 let cur=D.overview.vb.slice(),raf,sel='overview';
 function go(t){cancelAnimationFrame(raf);const f=cur.slice(),s=performance.now(),d=matchMedia('(prefers-reduced-motion:reduce)').matches?1:750;
 (function st(n){let k=Math.min(1,(n-s)/d);k=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;cur=f.map((v,i)=>v+(t[i]-v)*k);svg.setAttribute('viewBox',cur.join(' '));if(k<1)raf=requestAnimationFrame(st)})(s)}
 const bl=document.getElementById('bl');
 const PATH=c=>`<div class="path" aria-label="How someone moves closer">`+['lobby','hall','bedroom'].map(k=>`<button data-z="${k}" class="${k===c?'cur':''}">${D[k].t.replace('The ','')}</button>`).join('<i>→</i>')+`</div><p class="mut" style="font-size:13px">Closer through shared experience and being accepted — “weirdness” included.</p>`;
 const PD={bedroom:{s:'Fully themselves — restlessness, tangents and all',h:'Nothing held back',b:'Deep, built on acceptance',e:0},hall:{s:'Steady and “fine”',h:'Stress, overwhelm and the need for help',b:'Close but conditional',e:4},lobby:{s:'Formal and role-based',h:'Most of the real self',b:'Shallow, comes and goes',e:3},outside:{s:'Passing and anonymous',h:'Nothing shared',b:'Distant',e:1},Pet:{s:'Comfort without judgment',h:'Little to hide',b:'Close and easy',e:1}};
-function line(p){const z=p.closest('.z').dataset.z;if(p.dataset.p==='Person with ADHD'){bl.innerHTML='';return}const st={bedroom:['0',3.5],hall:['9 6',3],lobby:['2 7',2.5],outside:['1 9',2]}[z];bl.innerHTML=`<line x1="420" y1="278" x2="${p.dataset.x}" y2="${p.dataset.y}" stroke="${TP[z]}" stroke-width="${st[1]}" stroke-dasharray="${st[0]}" stroke-linecap="round" opacity=".9"/>`}
+function line(p){const z=p.closest('.z').dataset.z;if(p.dataset.p==='Person with ADHD'){bl.innerHTML='';return}const st={bedroom:['0',3.5],hall:['9 6',3],lobby:['2 7',2.5],outside:['1 9',2]}[z];bl.innerHTML=`<line x1="420" y1="258" x2="${p.dataset.x}" y2="${p.dataset.y}" stroke="${TP[z]}" stroke-width="${st[1]}" stroke-dasharray="${st[0]}" stroke-linecap="round" opacity=".9"/>`}
 function rest(){const o=svg.querySelector('[data-p].on');o?line(o):bl.innerHTML=''}
 function clr(){svg.querySelectorAll('[data-p].on').forEach(x=>x.classList.remove('on'));bl.innerHTML=''}
-function showP(p,z){const n=p.dataset.p;if(n==='Person with ADHD'){show(z);return}clr();sel=z;go(D[z].vb);zv(z);chips.querySelectorAll('button[data-z]').forEach(b=>b.classList.toggle('on',b.dataset.z===z));p.classList.add('on');line(p);const d=PD[n]||PD[z];panel.innerHTML=`<div class="k" style="color:${TP[z]}">${D[z].t.replace('The ','')} · ${D[z].m}</div><h2 style="color:${TP[z]}">${n}</h2><div class="dots" aria-label="Mask effort">`+[1,2,3,4,5].map(i=>`<i class="${i<=d.e?'f':''}"></i>`).join('')+`<span style="margin-left:6px">Mask effort</span></div>`+[['Shows up as',d.s],['Underneath',d.h],['Bond',d.b]].map(([a,b])=>`<div class="row"><b>${a}</b>${b}</div>`).join('')+`<p class="mut" style="font-size:13px">Interview quote: add from your fieldwork. Status: hypothesis.</p><div class="path"><button data-z="${z}">← Back to ${D[z].t}</button></div>`}
+function showP(p,z){const n=p.dataset.p;if(n==='Person with ADHD'){show(z);return}clr();sel=z;go(D[z].vb);zv(z);chips.querySelectorAll('button[data-z]').forEach(b=>b.classList.toggle('on',b.dataset.z===z));p.classList.add('on');line(p);const d=PD[n]||PD[z],cg=n.startsWith('Caregiver')?`<div class="row"><b>Could be</b><div class="tags" style="margin:4px 0 0"><span>Parent</span><span>Friend</span><span>Co-worker</span><span>Anyone trusted</span></div></div><div class="row"><b>What qualifies them</b>Zero mask effort: nothing has to be hidden around them</div>`:'';panel.innerHTML=`<div class="k" style="color:${TP[z]}">${D[z].t.replace('The ','')} · ${D[z].m}</div><h2 style="color:${TP[z]}">${n}</h2><div class="dots" aria-label="Mask effort">`+[1,2,3,4,5].map(i=>`<i class="${i<=d.e?'f':''}"></i>`).join('')+`<span style="margin-left:6px">Mask effort</span></div>`+cg+[['Shows up as',d.s],['Underneath',d.h],['Bond',d.b]].map(([a,b])=>`<div class="row"><b>${a}</b>${b}</div>`).join('')+`<div class="path"><button data-z="${z}">← Back to ${D[z].t}</button></div>`}
 const zo=document.getElementById('zo');function zv(id){zo.classList.toggle('vis',id!=='overview'&&id!=='outside')}
 function show(id){clr();sel=id;go(D[id].vb);zv(id);
 chips.querySelectorAll('button[data-z]').forEach(b=>b.classList.toggle('on',b.dataset.z===id));
 if(id==='overview'){panel.innerHTML=`<div class="k">The map</div><h2>Closeness, as a floor plan</h2><p>People with ADHD don’t spread closeness evenly. A few are let into the bedroom, many stay in the hall, and most of the world meets them in the lobby.</p><p class="mut">Deep bonds grow from shared experience and from the other person accepting their “weirdness”. Use “Reveal true self” to see what each person is holding back.</p><div class="leg">`+
-['bedroom','hall','lobby','outside'].map(k=>`<button data-z="${k}"><b style="background:${D[k].c}"></b><span><strong style="color:${TP[k]}">${D[k].t}</strong><br><span class="mut" style="font-size:13px">${D[k].w.join(', ')}</span></span></button>`).join('')+`</div><div class="k" style="margin:4px 0 6px">How someone earns the bedroom</div>`+PATH();return}
-const d=D[id];panel.innerHTML=`<div class="k" style="color:${TP[id]}">${d.k}</div><h2 style="color:${TP[id]}">${d.t}</h2><div class="dots" aria-label="Closeness">`+[1,2,3,4].map(i=>`<i class="${i<=d.n?'f':''}"></i>`).join('')+`<span style="margin-left:6px">${d.m}</span></div><div class="tags">${d.w.map(x=>`<span>${x}</span>`).join('')}</div><p>${d.b}</p><p class="mut"><strong>Why it matters:</strong> ${d.y}</p><p class="mut" style="font-size:13px">Status: hypothesis — validate with interview evidence.</p><div class="k" style="margin:4px 0 6px">How someone earns the bedroom</div>${PATH(id)}`}
+['bedroom','hall','lobby','outside'].map(k=>`<button data-z="${k}"><b style="background:${D[k].c}"></b><span><strong style="color:${TP[k]}">${D[k].t}</strong><br><span class="mut" style="font-size:13px">${D[k].w.join(', ')}${k==='bedroom'?' · could be a parent, friend or co-worker':''}</span></span></button>`).join('')+`</div><div class="k" style="margin:4px 0 6px">How someone earns the bedroom</div>`+PATH();return}
+const d=D[id];panel.innerHTML=`<div class="k" style="color:${TP[id]}">${d.k}</div><h2 style="color:${TP[id]}">${d.t}</h2><p><strong>${ {bedroom:"I can be myself",hall:"I mask to keep this",lobby:"I play a role",outside:"We don’t know each other"}[id]}</strong></p><div class="tags">${d.w.map(x=>`<span>${x}</span>`).join('')}</div><div class="dots" aria-label="Mask effort">`+[1,2,3,4,5].map(i=>`<i class="${i<=PD[id].e?'f':''}"></i>`).join('')+`<span style="margin-left:6px">Mask effort · ${d.m}</span></div><p>${d.b}</p><p class="mut"><strong>Why it matters:</strong> ${d.y}</p><br><div class="k" style="margin:4px 0 6px">How someone earns the bedroom</div>${PATH(id)}`}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sel!=='overview')show('overview')});
 let rev=false;document.addEventListener('click',e=>{if(e.target.closest('#zo')){show('overview');return}const rb=e.target.closest('#rv');if(rb){rev=!rev;svg.classList.toggle('rv',rev);rb.classList.toggle('on',rev);rb.setAttribute('aria-pressed',rev);return}const pp=e.target.closest('[data-p]');if(pp){showP(pp,pp.closest('.z').dataset.z);return}const t=e.target.closest('[data-z]');if(!t)return;const id=t.dataset.z;show(id===sel&&id!=='overview'&&t.classList.contains('z')?'overview':id)});
 svg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.target.click()}});
