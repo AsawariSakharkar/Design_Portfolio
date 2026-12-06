@@ -275,7 +275,7 @@
       var content = el("div", "project-card__content");
       var meta = el("div", "project-card__meta");
       var category = el("span");
-      category.textContent = project.filters[0];
+      category.textContent = item.cardLabel || project.filters[0];
       var projectStatus = item.status || "Completed";
       var status = el("span", "project-status project-status--" + String(projectStatus).toLowerCase().replace(/\s+/g, "-"));
       status.textContent = projectStatus;

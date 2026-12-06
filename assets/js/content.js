@@ -110,6 +110,21 @@ window.SITE_CONTENT = {
       {
         title: "UX Case Studies",
         items: [
+          {
+            image: "assets/images/projects/hr-system-tile.png",
+            title: "Untangling the hiring workflow in an HR system",
+            date: "2026-12-06",
+            status: "Completed",
+            cardLabel: "System Analysis",
+            description: "System analysis of a hiring and applicant-tracking workflow, from process mapping to a redesigned HR experience.",
+            tags: ["System Analysis", "Information Architecture", "UX Design", "Workflow Mapping"],
+            role: "UX Designer, System Analyst and Researcher",
+            problem: "Fragmented HR processes and excessive back-and-forth in the hiring workflow",
+            research: "Mapped twelve HR modules, stakeholder roles, data flows, authority, and hiring workflows",
+            solution: "A clearer applicant-tracking experience based on the hiring process and its jobs to be done",
+            impact: "Reduced ambiguity across applicant screening, manager feedback, and HR handoffs",
+            page: "case-studies/hr-system-case-study.html",
+          },
           { image: "assets/images/projects/Arohi_tileImage.png", 
             title: "Arohi: Disaster Management Interface", 
             date: "2025-08-05",
