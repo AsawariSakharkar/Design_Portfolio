@@ -111,6 +111,15 @@ window.SITE_CONTENT = {
         title: "UX Case Studies",
         items: [
           {
+            image: "assets/images/projects/needs-not-labels-tile.png",
+            title: "Seed",
+            latest: true,
+            description: "An external brain for adults with ADHD, helping with the mundane tasks that drain them.",
+            tags: ["ADHD", "Executive Function", "UX Design", "Inclusive Design"],
+            role: "UX Designer",
+            page: "case-studies/needs-not-labels.html",
+          },
+          {
             image: "assets/images/projects/hr-system-tile.png",
             title: "Untangling the hiring workflow in an HR system",
             date: "2026-12-06",

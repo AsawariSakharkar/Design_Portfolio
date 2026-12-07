@@ -222,6 +222,7 @@
     }
 
     projects.sort(function (a, b) {
+      if (a.item.latest !== b.item.latest) return a.item.latest ? -1 : 1;
       if (!a.item.date && !b.item.date) return 0;
       if (!a.item.date) return 1;
       if (!b.item.date) return -1;
