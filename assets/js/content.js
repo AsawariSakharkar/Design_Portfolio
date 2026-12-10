@@ -419,7 +419,7 @@ window.SITE_CONTENT = {
     heading: "About Me",
     greeting: "Hi, I'm Asawari.",
     aboutImage: "assets/images/optimized/portrait/Group 19.webp",
-    aboutImageAlt: "Portrait of Asawari",
+    aboutImageAlt: "A collage of Asawari in three outfits",
     paragraphs: [
       "I'm an information designer finishing my master's at MIT Institute of Design in Pune. Before that I spent two years as a UI developer building e-learning modules for pharmaceutical companies, so I've lived on both sides of the design-to-code handoff.",
       "That's kind of my thing now; I design interfaces and I can also build them, which means fewer things get lost in translation.",

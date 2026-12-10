@@ -866,7 +866,7 @@
         aboutImage.loading = "lazy";
         aboutImage.decoding = "async";
         aboutImage.alt = f.aboutImageAlt || "About me";
-        aboutImage.width = 968;
+        aboutImage.width = 873;
         aboutImage.height = 1082;
         aboutImage.src = encodePath(f.aboutImage);
         aboutImage.addEventListener("error", function () {
