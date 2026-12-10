@@ -12,7 +12,7 @@
 
   var content = (window.SITE_CONTENT || {}).header || {};
   var resumeHref = siteRoot + (content.resumeFile || "assets/resume.pdf");
-  var logoSrc = siteRoot + "assets/images/Group 32.png";
+  var logoSrc = siteRoot + "assets/images/star-logo.png";
 
   // Fallback: paste your LinkedIn profile URL here if it isn't in content.js
   var LINKEDIN_URL = "https://www.linkedin.com/in/asawari-sakharkar-0861b3300/";

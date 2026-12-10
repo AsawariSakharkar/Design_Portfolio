@@ -35,9 +35,9 @@
   let previousTime = 0;
   const rand = (min, max) => min + Math.random() * (max - min);
 
-  function spawn(x, y) {
+  function spawn(x, y, overLocket) {
     if (particles.length >= MAX) particles.shift();
-    const star = Math.random() < STAR_CHANCE;
+    const star = Math.random() < (overLocket ? 0.55 : STAR_CHANCE);
     particles.push({
       x: x + rand(-14, 14),
       y: y + rand(-14, 14),
@@ -120,9 +120,10 @@
     const distance = Math.hypot(x - last.x, y - last.y);
     if (distance < DENSITY) return;
     const count = Math.min(Math.floor(distance / DENSITY), 20);
+    const overLocket = event.target.closest(".hero-locket") !== null;
     for (let i = 1; i <= count; i++) {
       const progress = i / count;
-      spawn(last.x + (x - last.x) * progress, last.y + (y - last.y) * progress);
+      spawn(last.x + (x - last.x) * progress, last.y + (y - last.y) * progress, overLocket);
     }
     last = { x: x, y: y };
     start();

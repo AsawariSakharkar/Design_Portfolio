@@ -4704,7 +4704,7 @@ body:not(.project-page) > .site-header .brand {
   min-height: 36px;
 }
 
-body:not(.project-page) > .site-header .brand__mark {
+body:not(.project-page) #site-header .brand__mark {
   width: 1.9rem;
   height: 1.9rem;
 }
@@ -6625,7 +6625,7 @@ body:not(.project-page) > .site-header .brand {
 body:not(.project-page) > .site-header .brand__mark {
   display: inline-flex;
   width: auto;
-  height: 2.6rem;
+  height: 1.8rem;
   overflow: visible;
   border-radius: 0;
   background: transparent;
@@ -6636,6 +6636,31 @@ body:not(.project-page) > .site-header .brand__mark img {
   height: 100%;
   max-width: none;
   object-fit: contain;
+  transform-origin: center;
+  transition: transform 0.3s ease;
+}
+
+body:not(.project-page) > .site-header .brand__mark:hover img {
+  transform: rotate(45deg);
+}
+
+body.project-page #site-header .brand__mark {
+  display: inline-flex;
+  width: 1.8rem;
+  height: 1.8rem;
+  overflow: visible;
+}
+
+body.project-page #site-header .brand__mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform-origin: center;
+  transition: transform 0.3s ease;
+}
+
+body.project-page #site-header .brand__mark:hover img {
+  transform: rotate(45deg);
 }
 
 /* Hero proof line: smaller text */
@@ -6805,6 +6830,24 @@ body#top:not(.project-page) .hero.hero-replacement .hero-replacement-inner {
   text-align: left;
 }
 
+.hero.hero-replacement .hero-locket {
+  width: clamp(9rem, 18vw, 14rem);
+  margin-bottom: 1.25rem;
+}
+
+.hero.hero-replacement .hero-locket img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 10px 16px rgb(90 20 31 / 22%));
+  transition: filter 0.25s ease, transform 0.25s ease;
+}
+
+.hero.hero-replacement .hero-locket:hover img {
+  filter: drop-shadow(0 14px 22px rgb(90 20 31 / 34%));
+  transform: translateY(-4px) rotate(2deg) scale(1.04);
+}
+
 .hero.hero-replacement .hero-role {
   height: 1.6em;
   overflow: hidden;
@@ -6913,12 +6956,32 @@ body#top:not(.project-page) .hero.hero-replacement .hero-replacement-inner {
     --hero-top-padding: clamp(4.5rem, 12vh, 6rem);
   }
 
+  .hero.hero-replacement .hero-locket {
+    width: clamp(8rem, 38vw, 11rem);
+  }
+
   .hero.hero-replacement .hero-name br {
     display: none;
   }
 
   .hero.hero-replacement .hero-replacement-inner {
     padding-top: var(--hero-top-padding);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:not(.project-page) > .site-header .brand__mark:hover img {
+    transform: none;
+    transition: none;
+  }
+
+  body.project-page #site-header .brand__mark:hover img {
+    transform: none;
+    transition: none;
+  }
+
+  .hero.hero-replacement .hero-locket img {
+    transition: none;
   }
 }
 
