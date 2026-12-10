@@ -23,13 +23,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&display=swap"
     rel="stylesheet"
   />
 
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body id="top">
+  <canvas id="liquid" aria-hidden="true"></canvas>
   <a class="skip-link" href="#main-content">Skip to content</a>
   <!-- Single header; assets/js/header.js injects the navigation here. -->
   <header class="site-header" id="site-header"></header>
@@ -45,60 +46,27 @@
               <span>Information design and data visualization</span>
             </div>
           </div>
-          <h1 class="hero-name">I connect human behaviour, data and technology to create meaningful experiences.</h1>
-          <div class="hero-locket-row">
+          <h1 class="hero-name">I connect human behaviour, data and <br />technology to create meaningful experiences.</h1>
+          <div class="hero-sides">
             <div class="hero-side hero-side-left">
               <strong>Designer</strong>
               <span>People, evidence, clarity</span>
             </div>
-            <figure class="hero-locket">
-              <img src="assets/images/Group 32.png" alt="An open locket with two portraits of Asawari, one on each side" width="509" height="376" loading="eager" fetchpriority="high" />
-            </figure>
+            <span aria-hidden="true">+</span>
             <div class="hero-side hero-side-right">
               <strong>Engineer</strong>
               <span>Systems, constraints, code</span>
             </div>
           </div>
           <p class="hero-bridge">Two ways of thinking, one process.</p>
-          <p class="hero-tagline">2 years building pharma e-learning in HTML/CSS/JS, plus UX internships and case studies that go from first interview to finished interface.</p>
           <div class="hero-cta-wrap">
           </div>
-          <!-- <p class="hero-proof">2 years building pharma e-learning in HTML/CSS/JS, plus UX internships and case studies that go from first interview to finished interface.</p> -->
-          <a class="hero-scroll" href="#work" aria-label="Scroll down">
-            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <a class="hero-scroll" href="#work" aria-label="Scroll to see my work">
+            Scroll to see my work
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 5v14M5 12l7 7 7-7"></path>
             </svg>
           </a>
-        </div>
-      </section>
-
-      <section class="metrics-strip" id="highlights" aria-label="Portfolio metrics">
-        <div class="container">
-          <p class="section-subtitle metrics-strip__subtitle">
-            I love to participate in events and share my knowledge with the community. Highlights of volunteering, hackathons, and conferences attended.
-          </p>
-          <div class="metrics-strip__grid">
-            <div class="metric" tabindex="0" aria-describedby="metric-ux-india">
-              <strong>UX India 2026</strong>
-              <span class="metric__label">Delegate</span>
-              <span class="metric__takeaway" id="metric-ux-india">Rising Leaders: AI in Design Processes</span>
-            </div>
-            <div class="metric" tabindex="0" aria-describedby="metric-uxplorer">
-              <strong>UXplorer '26</strong>
-              <span class="metric__label">Hackathon Participant</span>
-              <span class="metric__takeaway" id="metric-uxplorer">Building a product from concept to launch in a fast-paced environment.</span>
-            </div>
-            <div class="metric" tabindex="0" aria-describedby="metric-medium-day">
-              <strong>Medium Day '26</strong>
-              <span class="metric__label">Participant</span>
-              <span class="metric__takeaway" id="metric-medium-day">Design writing journey</span>
-            </div>
-            <div class="metric" tabindex="0" aria-describedby="metric-iucaa">
-              <strong>IUCAA Volunteer</strong>
-              <span class="metric__label">Science Day 2019</span>
-              <span class="metric__takeaway" id="metric-iucaa">Explaining complex astronomical concepts to general audience.</span>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -139,6 +107,35 @@
             <figure class="fashion__image-holder" id="fashion-image-holder"></figure>
           </div>
         </div>
+        <section class="metrics-strip" id="highlights" aria-label="Community events and volunteering">
+          <div class="container">
+            <p class="section-subtitle metrics-strip__subtitle">
+              I love to participate in events and share my knowledge with the community. Highlights of volunteering, hackathons, and conferences attended.
+            </p>
+            <div class="metrics-strip__grid">
+              <div class="metric" tabindex="0" aria-describedby="metric-ux-india">
+                <strong>UX India 2026</strong>
+                <span class="metric__label">Delegate</span>
+                <span class="metric__takeaway" id="metric-ux-india">Rising Leaders: AI in Design Processes</span>
+              </div>
+              <div class="metric" tabindex="0" aria-describedby="metric-uxplorer">
+                <strong>UXplorer '26</strong>
+                <span class="metric__label">Hackathon Participant</span>
+                <span class="metric__takeaway" id="metric-uxplorer">Building a product from concept to launch in a fast-paced environment.</span>
+              </div>
+              <div class="metric" tabindex="0" aria-describedby="metric-medium-day">
+                <strong>Medium Day '26</strong>
+                <span class="metric__label">Participant</span>
+                <span class="metric__takeaway" id="metric-medium-day">Design writing journey</span>
+              </div>
+              <div class="metric" tabindex="0" aria-describedby="metric-iucaa">
+                <strong>IUCAA Volunteer</strong>
+                <span class="metric__label">Science Day 2019</span>
+                <span class="metric__takeaway" id="metric-iucaa">Explaining complex astronomical concepts to general audience.</span>
+              </div>
+            </div>
+          </div>
+        </section>
       </section>
 
       <!-- ===================== MEDIUM ARTICLES ===================== -->
@@ -224,6 +221,7 @@
     <script src="assets/js/experience-expand.js"></script>
     <script src="assets/js/hero-rotation.js"></script>
     <script src="assets/js/books-ring.js"></script>
-    <script src="assets/js/decor.js"></script>
+    <script src="assets/js/liquid-background.js"></script>
+    <script src="assets/js/sparkle-cursor.js"></script>
 </body>
 </html>

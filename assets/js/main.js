@@ -261,11 +261,12 @@
       var media = el("div", "project-card__media");
       if (item.image) {
         var img = el("img");
-        img.src = encodePath(item.image);
-        img.alt = item.title || "Project";
         img.loading = "lazy";
+        img.decoding = "async";
+        img.alt = item.title || "Project";
         img.width = 800;
         img.height = 500;
+        img.src = encodePath(item.image);
         media.appendChild(img);
       } else {
         var mediaPlaceholder = el("span", "project-card__media-placeholder");
@@ -409,11 +410,12 @@
       }
       if (item.image) {
         var img = el("img", "article-card__image");
-        img.src = encodePath(item.image);
-        img.alt = item.title || "Medium article image";
         img.loading = "lazy";
+        img.decoding = "async";
+        img.alt = item.title || "Medium article image";
         img.width = 800;
         img.height = 450;
+        img.src = encodePath(item.image);
         card.appendChild(img);
       }
       var header = el("div", "article-card__header");
@@ -797,12 +799,13 @@
   function buildOutfit(photo) {
     var fig = el("figure", "outfit");
     var img = el("img");
-    img.src = encodePath(photo.image);
-    img.alt = photo.alt || "Outfit";
     img.loading = "lazy";
+    img.decoding = "async";
+    img.alt = photo.alt || "Outfit";
     img.width = 280;
     img.height = 410;
     img.draggable = false;
+    img.src = encodePath(photo.image);
     fig.appendChild(img);
     return fig;
   }
@@ -811,12 +814,13 @@
     var figure = el("figure", "book-cover");
     if (book.image) {
       var img = el("img");
-      img.src = encodePath(book.image);
-      img.alt = book.title || "Book cover";
       img.loading = "lazy";
+      img.decoding = "async";
+      img.alt = book.title || "Book cover";
       img.width = 180;
       img.height = 260;
       img.draggable = false;
+      img.src = encodePath(book.image);
       figure.appendChild(img);
     } else {
       var placeholder = el("div", "book-cover__placeholder");
@@ -859,11 +863,12 @@
       aboutImageHolder.innerHTML = "";
       if (f.aboutImage) {
         var aboutImage = el("img");
-        aboutImage.src = encodePath(f.aboutImage);
-        aboutImage.alt = f.aboutImageAlt || "About me";
         aboutImage.loading = "lazy";
+        aboutImage.decoding = "async";
+        aboutImage.alt = f.aboutImageAlt || "About me";
         aboutImage.width = 968;
         aboutImage.height = 1082;
+        aboutImage.src = encodePath(f.aboutImage);
         aboutImage.addEventListener("error", function () {
           aboutImageHolder.innerHTML = "";
           var imagePlaceholder = el("span", "fashion__image-placeholder");
@@ -1024,13 +1029,22 @@
     });
 
     // Pause entirely when the tab is hidden to avoid a jump on return.
-    var paused = false;
+    var paused = document.hidden;
+    var inViewport = !("IntersectionObserver" in window);
+    var animationFrame = 0;
+    var running = false;
     document.addEventListener("visibilitychange", function () {
       paused = document.hidden;
-      if (!paused) lastTime = null;
+      if (paused) stop();
+      else start();
     });
 
     function frame(now) {
+      if (!running || paused || !inViewport) {
+        stop();
+        return;
+      }
+
       if (lastTime == null) lastTime = now;
       var dt = (now - lastTime) / 1000;
       lastTime = now;
@@ -1044,9 +1058,32 @@
         if (direction < 0 && offset <= -loopWidth) offset += loopWidth;
         track.style.transform = "translate3d(" + offset + "px, 0, 0)";
       }
-      requestAnimationFrame(frame);
+      animationFrame = requestAnimationFrame(frame);
     }
-    requestAnimationFrame(frame);
+
+    function start() {
+      if (running || paused || !inViewport) return;
+      running = true;
+      lastTime = null;
+      animationFrame = requestAnimationFrame(frame);
+    }
+
+    function stop() {
+      if (!running) return;
+      running = false;
+      cancelAnimationFrame(animationFrame);
+      lastTime = null;
+    }
+
+    if ("IntersectionObserver" in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        inViewport = entries[0].isIntersecting;
+        if (inViewport) start();
+        else stop();
+      });
+      observer.observe(scroller);
+    }
+    start();
   }
 
   // ---- Connect ----------------------------------------------------------

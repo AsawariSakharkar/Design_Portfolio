@@ -2,14 +2,14 @@
    DESIGN TOKENS
    ========================================================================== */
 :root {
-  --maroon: #7A1F2B;
-  --maroon-dark: #5A141F;
-  --maroon-light: #F5E9EB;
-  --bg: #FAF7F5;
-  --surface: #FFFFFF;
-  --text: #454545;
-  --muted: #6B6264;
-  --border: #E8DEE0;
+  --maroon: #75162E;
+  --maroon-dark: #550B18;
+  --maroon-light: #F2E5C5;
+  --bg: #F2E5C5;
+  --surface: #F8F0DE;
+  --text: #3A000C;
+  --muted: #550B18;
+  --border: #D8C79E;
 
   --color-background: var(--bg);
   --color-surface: var(--surface);
@@ -24,7 +24,8 @@
   --color-cream: var(--color-background);
   --color-white: var(--surface);
   --color-rose-tint: var(--maroon-light);
-  --color-gold: var(--maroon);
+  --color-gold: var(--color-cream);
+  --color-blue-tint: #CDE3E8;
 
   --font-ui: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-meta: "Fraunces", Georgia, serif;
@@ -37,8 +38,8 @@
   --shadow-md: 0 12px 30px color-mix(in srgb, var(--color-text) 14%, transparent);
   --shadow-lg: 0 24px 60px color-mix(in srgb, var(--color-text) 22%, transparent);
   --color-maroon-soft: color-mix(in srgb, var(--color-maroon) 46%, transparent);
-  --maroon-hover: #8B2639;
-  --border-strong: #D9BFC4;
+  --maroon-hover: #8A2942;
+  --border-strong: #C5AD78;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -61,16 +62,19 @@ body {
   font-family: var(--font-ui);
   color: var(--color-text);
   background-color: var(--color-background);
-  background-image:
-    radial-gradient(ellipse 70% 55% at 50% 30%, color-mix(in srgb, var(--surface) 75%, transparent), transparent 70%),
-    linear-gradient(color-mix(in srgb, var(--color-text) 4%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--color-text) 4%, transparent) 1px, transparent 1px);
-  background-size: auto, 24px 24px, 24px 24px;
-  background-attachment: fixed;
+  background-image: radial-gradient(
+    ellipse 70% 55% at 50% 30%,
+    color-mix(in srgb, var(--surface) 75%, transparent),
+    transparent 70%
+  );
   cursor: auto;
   line-height: 1.35;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+body#top::before {
+  display: none;
 }
 
 body::before {
@@ -2768,6 +2772,7 @@ p {
 .metrics-strip__subtitle {
   width: 100%;
   max-width: none;
+  text-align: center;
 }
 
 .hero__eyebrow {
@@ -3601,9 +3606,9 @@ p {
   text-wrap: balance;
 }
 
-.hero-locket-row {
+.hero-sides {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
   justify-items: center;
   gap: 20px;
@@ -3640,20 +3645,6 @@ p {
   color: var(--color-text-muted);
   font-size: 0.98rem;
   line-height: 1.4;
-}
-
-.hero-locket {
-  margin: 0;
-  display: flex;
-  justify-content: center;
-}
-
-.hero-locket img {
-  display: block;
-  width: min(400px, 100%);
-  height: auto;
-  transform: none;
-  animation: none;
 }
 
 .hero-bridge {
@@ -3733,6 +3724,12 @@ p {
   animation: bob 1.6s ease-in-out infinite;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .hero-role-track {
+    transition: none;
+  }
+}
+
 @keyframes bob {
   0%, 100% {
     opacity: 0.6;
@@ -3744,19 +3741,19 @@ p {
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll {
+    animation: none;
+  }
+}
+
 @media (max-width: 820px) {
-  .hero-locket-row {
+  .hero-sides {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
   }
 
-  .hero-locket {
-    grid-column: 1 / -1;
-    grid-row: 1;
-  }
-
   .hero-side {
-    grid-row: 2;
     text-align: center;
   }
 
@@ -3770,23 +3767,13 @@ p {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-role-track {
-    transition: none;
-  }
-
-  .hero-scroll {
-    animation: none;
-  }
-}
-
 /* Editorial capabilities section */
 .capability-section {
   position: relative;
   overflow: hidden;
   padding-block: clamp(4rem, 8vw, 7rem);
   background:
-    radial-gradient(circle at 8% 18%, rgba(255, 250, 250, 0.7), transparent 28%),
+    /* radial-gradient(circle at 8% 18%, rgba(255, 250, 250, 0.7), transparent 28%), */
     var(--maroon-light);
   color: var(--text);
 }
@@ -6020,10 +6007,11 @@ body:not(.project-page) > .site-header .icon-nav__link {
 /* ---------- Main navigation (centre, fixed) ---------- */
 #page-nav {
   position: fixed;
-  top: 0.75rem;
+  top: 1rem;
   left: 50%;
   z-index: 1000;
   width: fit-content;
+  max-width: calc(100vw - 2rem);
   padding: 0.4rem 0.6rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-pill);
@@ -6074,7 +6062,7 @@ body:not(.project-page) > .site-header .icon-nav__link {
 }
 
 #page-nav .icon-nav__link[aria-current="page"] {
-  background: var(--color-surface-tint);
+  background: var(--color-blue-tint);
 }
 
 #page-nav .icon-nav__link[aria-current="page"]::after {
@@ -6289,33 +6277,6 @@ body.project-page #site-header .header__inner {
 }
 
 /* ==========================================================================
-   HERO LOCKET FLOAT
-   Paste at the very END of styles.css. No HTML changes needed.
-   ========================================================================== */
-
-.hero-locket img {
-  filter: drop-shadow(0 14px 18px rgb(90 20 31 / 22%));
-  animation: locket-drift 6s ease-in-out infinite;
-  transform-origin: 50% 40%;
-  will-change: transform;
-}
-
-@keyframes locket-drift {
-  0%,
-  100% {
-    transform: translateY(0) rotate(-1.2deg);
-  }
-  50% {
-    transform: translateY(-14px) rotate(1.2deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-locket img {
-    animation: none;
-  }
-}
-/* ==========================================================================
    MOBILE NAV FIX
    Paste at the very END of styles.css (after header-nav.css).
    - Bottom nav: full width, icons only, the active item shows its label
@@ -6419,88 +6380,9 @@ body.project-page #site-header .header__inner {
     color: var(--color-text);
   }
 }
-/* ==========================================================================
-   DECORATIVE SHAPES
-   Paste at the very END of styles.css.
-   Shapes sit behind the content, ignore clicks, and only animate on screen.
-   ========================================================================== */
-
-.has-deco {
-  position: relative;
-  overflow-x: clip;
-}
-
-/* Keep real content above the decorations */
-.has-deco > :not(.deco-layer) {
-  position: relative;
-  z-index: 1;
-}
-
-.deco-layer {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.deco {
-  position: absolute;
-  display: block;
-  color: var(--color-accent);
-  opacity: var(--o, 0.05);
-  animation: deco-float var(--dur, 10s) ease-in-out var(--delay, 0s) infinite alternate;
-  will-change: transform;
-}
-
-.deco svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-/* Keep lines thin at every size */
-.deco svg * {
-  vector-effect: non-scaling-stroke;
-}
-
-.deco--spin {
-  animation: deco-spin var(--dur, 48s) linear var(--delay, 0s) infinite;
-}
-
-/* Pause animations while a section is off screen */
-.deco-layer:not(.is-live) .deco {
-  animation-play-state: paused;
-}
-
-@keyframes deco-float {
-  from {
-    transform: translateY(0) rotate(var(--r0, 0deg));
-  }
-  to {
-    transform: translateY(var(--drift, -16px)) rotate(var(--r1, 8deg));
-  }
-}
-
-@keyframes deco-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* Skills section: remove the old circles that were cut off at the edges.
-   decor.js adds full, complete shapes there instead. */
 .capability-section::before,
 .capability-section::after {
   display: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .deco,
-  .deco--spin {
-    animation: none;
-  }
 }
 
 /* ==========================================================================
@@ -6812,4 +6694,269 @@ body:not(.project-page) > .site-header .brand__mark img {
 .library-btn:focus-visible {
   transform: translateY(-2px);
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+.hero.hero-replacement {
+  --hero-ink: #3A000C;
+  --hero-muted: #550B18;
+  --hero-top-padding: clamp(6rem, 17vh, 9rem);
+  --hero-inline-padding: clamp(1.5rem, 7vw, 7rem);
+  --hero-greeting-size: clamp(0.8rem, 1.2vw, 1.05rem);
+  --hero-headline-size: clamp(2rem, 3.8vw, 3.2rem);
+  --hero-support-size: clamp(1rem, 1.5vw, 1.3rem);
+  --hero-scroll-size: 0.95rem;
+  --hero-greeting-gap: 0.9rem;
+  --hero-headline-gap: 2.2rem;
+  --hero-side-gap: 0.8rem;
+  --hero-scroll-bottom: 2rem;
+  position: relative;
+  min-height: 100vh;
+  padding-block: 0;
+  overflow: hidden;
+}
+
+.hero-ripple {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: 0;
+  width: clamp(17rem, 34vw, 27rem);
+  aspect-ratio: 1;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(var(--ripple-x, -1000px), var(--ripple-y, -1000px), 0) translate(-50%, -50%);
+  transition: opacity 180ms ease;
+  will-change: transform;
+}
+
+.hero-ripple::before {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgb(117 22 46 / 0.08), transparent 69%),
+    radial-gradient(
+      circle,
+      transparent 0 31%,
+      rgb(117 22 46 / 0.17) 32% 33%,
+      transparent 34% 55%,
+      rgb(117 22 46 / 0.11) 56% 57%,
+      transparent 58%
+    );
+  filter: blur(1px);
+  content: "";
+}
+
+.hero-ripple.is-visible {
+  opacity: 0.9;
+}
+
+body#top:not(.project-page) .hero.hero-replacement {
+  background-color: var(--color-background);
+}
+
+body#top:not(.project-page) {
+  --font-ui: "Figtree", "Helvetica Neue", Arial, sans-serif;
+  --font-meta: "Figtree", "Helvetica Neue", Arial, sans-serif;
+  --container: 1320px;
+  --home-gutter: 2rem;
+}
+
+body#top:not(.project-page) .container {
+  width: min(calc(100% - var(--home-gutter)), var(--container));
+}
+
+body#top:not(.project-page) .impact-panel {
+  width: min(calc(100% - var(--home-gutter)), var(--container));
+}
+
+body#top:not(.project-page) .books-section {
+  padding-inline: 0;
+}
+
+body#top:not(.project-page) > .site-header .header__inner {
+  padding-inline: clamp(1rem, 3vw, 2.5rem);
+}
+
+@media (max-width: 768px) {
+  body#top:not(.project-page) {
+    --home-gutter: 1.5rem;
+  }
+
+  body#top:not(.project-page) > .site-header .header__inner {
+    padding-inline: 1rem;
+  }
+}
+
+body#top:not(.project-page) .hero.hero-replacement .hero-replacement-inner {
+  width: min(calc(100% - var(--home-gutter)), var(--container));
+  margin-inline: auto;
+  padding-inline: 0;
+}
+
+.hero.hero-replacement .hero-replacement-inner {
+  position: relative;
+  z-index: 1;
+  width: min(100%, var(--hero-content-width));
+  min-height: 100vh;
+  margin: 0;
+  padding: var(--hero-top-padding) var(--hero-inline-padding) 6rem;
+  font-family: "Figtree", "Helvetica Neue", Arial, sans-serif;
+  text-align: left;
+}
+
+.hero.hero-replacement .hero-role {
+  height: 1.6em;
+  overflow: hidden;
+  margin-bottom: var(--hero-greeting-gap);
+  color: var(--hero-muted);
+  font-size: var(--hero-greeting-size);
+  font-weight: 400;
+}
+
+.hero.hero-replacement .hero-role-track {
+  display: block;
+  transform: translateY(0);
+  transition: transform 0.6s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+.hero.hero-replacement .hero-role-track span {
+  display: block;
+  height: 1.6em;
+}
+
+.hero.hero-replacement .hero-name {
+  max-width: var(--hero-content-width);
+  margin: 0 0 var(--hero-headline-gap);
+  color: var(--color-maroon);
+  font-family: "Figtree", "Helvetica Neue", Arial, sans-serif;
+  font-size: var(--hero-headline-size);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-align: left;
+}
+
+.hero.hero-replacement .hero-sides {
+  grid-template-columns: auto auto auto;
+  justify-content: start;
+  align-items: center;
+  justify-items: start;
+  gap: var(--hero-side-gap);
+  margin: 0 0 1.25rem;
+  text-align: left;
+}
+
+.hero.hero-replacement .hero-sides > span {
+  color: var(--hero-muted);
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.hero.hero-replacement .hero-side,
+.hero.hero-replacement .hero-side-left,
+.hero.hero-replacement .hero-side-right {
+  justify-self: start;
+  padding: 0;
+  color: var(--hero-ink);
+  text-align: left;
+}
+
+.hero.hero-replacement .hero-side strong {
+  font-family: inherit;
+}
+
+.hero.hero-replacement .hero-side span,
+.hero.hero-replacement .hero-bridge,
+.hero.hero-replacement .hero-tagline {
+  color: var(--hero-muted);
+}
+
+.hero.hero-replacement .hero-bridge {
+  margin: 0 0 0.75rem;
+  padding-left: 0.6rem;
+  border-left: 2px solid var(--color-blue-tint);
+  text-align: left;
+}
+
+.hero.hero-replacement .hero-tagline {
+  max-width: var(--hero-content-width);
+  margin: 0;
+  font-size: var(--hero-support-size);
+  text-align: left;
+}
+
+.hero.hero-replacement .hero-scroll {
+  position: absolute;
+  bottom: var(--hero-scroll-bottom);
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  color: var(--hero-muted);
+  font-family: "Figtree", "Helvetica Neue", Arial, sans-serif;
+  font-size: var(--hero-scroll-size);
+  text-align: center;
+}
+
+.hero.hero-replacement .hero-scroll:focus-visible {
+  outline: 2px solid var(--hero-ink);
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+
+@media (max-width: 767px) {
+  .hero.hero-replacement {
+    --hero-top-padding: clamp(4.5rem, 12vh, 6rem);
+  }
+
+  .hero.hero-replacement .hero-name br {
+    display: none;
+  }
+
+  .hero.hero-replacement .hero-replacement-inner {
+    padding-top: var(--hero-top-padding);
+  }
+}
+
+body#top:not(.project-page) {
+  isolation: isolate;
+  background-color: transparent;
+  background-image: none;
+}
+
+#liquid {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: linear-gradient(35deg, #3D070D 30%, #C9B499 55%, #3D070D 75%);
+}
+
+body#top:not(.project-page) .hero.hero-replacement,
+body#top:not(.project-page) .projects,
+body#top:not(.project-page) #experience,
+body#top:not(.project-page) #education,
+body#top:not(.project-page) #books {
+  background-color: color-mix(in srgb, var(--color-background) 86%, transparent);
+}
+
+body#top:not(.project-page) #expertise,
+body#top:not(.project-page) #about-me,
+body#top:not(.project-page) #articles {
+  background-color: color-mix(in srgb, var(--color-surface-tint) 86%, transparent);
+}
+
+body#top:not(.project-page) #highlights {
+  background-color: transparent;
+}
+
+body#top:not(.project-page) #connect {
+  background-color: color-mix(in srgb, var(--color-burgundy-deep) 94%, transparent);
 }

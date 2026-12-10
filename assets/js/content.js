@@ -111,7 +111,7 @@ window.SITE_CONTENT = {
         title: "UX Case Studies",
         items: [
           {
-            image: "assets/images/projects/needs-not-labels-tile.png",
+            image: "assets/images/optimized/projects/needs-not-labels-tile.webp",
             title: "Seed",
             latest: true,
             description: "An external brain for adults with ADHD, helping with the mundane tasks that drain them.",
@@ -120,7 +120,7 @@ window.SITE_CONTENT = {
             page: "case-studies/needs-not-labels.html",
           },
           {
-            image: "assets/images/projects/hr-system-tile.png",
+            image: "assets/images/optimized/projects/hr-system-tile.webp",
             title: "Untangling the hiring workflow in an HR system",
             date: "2026-12-06",
             status: "Completed",
@@ -134,7 +134,7 @@ window.SITE_CONTENT = {
             impact: "Reduced ambiguity across applicant screening, manager feedback, and HR handoffs",
             page: "case-studies/hr-system-case-study.html",
           },
-          { image: "assets/images/projects/Arohi_tileImage.png", 
+          { image: "assets/images/optimized/projects/Arohi_tileImage.webp",
             title: "Arohi: Disaster Management Interface", 
             date: "2025-08-05",
             description: "A case study exploring a clearer interface for disaster management.", 
@@ -147,7 +147,7 @@ window.SITE_CONTENT = {
             pdf: "assets/project-pdfs/Arohi.pdf", url: "https://www.behance.net/gallery/245227537/AROHI-Disaster-Management-Interface" 
           },
 
-          { image: "assets/images/projects/suchalck_tileImage.png", 
+          { image: "assets/images/optimized/projects/suchalck_tileImage.webp",
             title: "Suchalak: Better Navigation", 
             date: "2025-09-04",
             description: "A navigation-focused case study exploring intuitive wayfinding.", 
@@ -160,7 +160,7 @@ window.SITE_CONTENT = {
             pdf: "assets/project-pdfs/Suchalak.pdf", url: "https://www.behance.net/gallery/245164655/Suchalak" 
           },
 
-          { image: "assets/images/projects/mae_tileImage.png", 
+          { image: "assets/images/optimized/projects/mae_tileImage.webp",
             title: "Mae: Virtual Mom", 
             date: "2026-08-19",
             description: "A virtual companion concept centered on everyday wellbeing support.", 
@@ -173,7 +173,7 @@ window.SITE_CONTENT = {
             pdf: "assets/project-pdfs/Mae.pdf", url: "https://www.behance.net/gallery/254510655/Mae-Virtual-mom-who-takes-care-of-your-welbeing" 
           },
 
-          { image: "assets/images/projects/dandelion_tileImage.png", 
+          { image: "assets/images/optimized/projects/dandelion_tileImage.webp",
             title: "Dandelion: To Break Your Overthinking", 
             date: "2026-09-13",
             status: "Completed",
@@ -191,7 +191,7 @@ window.SITE_CONTENT = {
       {
         title: "UI Case Studies",
         items: [
-          { image: "assets/images/projects/sruti_tileImage.png", 
+          { image: "assets/images/optimized/projects/sruti_tileImage.webp",
             title: "Śruti: Corporate Learning Platform", 
             date: "2025-11-27",
             description: "A learning platform concept focused on access to corporate training.", 
@@ -205,7 +205,7 @@ window.SITE_CONTENT = {
             url: "https://www.behance.net/gallery/246535769/Corporate-Learning-Platform" 
           },
 
-          { image: "assets/images/projects/UniversalCalculator_tileImage.png", 
+          { image: "assets/images/optimized/projects/UniversalCalculator_tileImage.webp",
             title: "Universal Calculator", 
             date: "2024-04-29",
             description: "A flexible calculator interface for everyday calculations.", 
@@ -222,7 +222,7 @@ window.SITE_CONTENT = {
       {
         title: "Research & Data Visualization",
         items: [
-          { image: "assets/images/projects/perfume_tileImage.png", 
+          { image: "assets/images/optimized/projects/perfume_tileImage.webp",
             title: "What fragrances do college students prefer?", 
             date: "2026-07-19",
             description: "A data-led look at fragrance preferences among college students.", 
@@ -235,7 +235,7 @@ window.SITE_CONTENT = {
             pdf: "assets/project-pdfs/Perfume.pdf", 
             url: "https://www.behance.net/gallery/252967607/What-fragrances-do-college-students-prefer" 
           },
-          { image: "assets/images/projects/sagaram_tileImage.png", 
+          { image: "assets/images/optimized/projects/sagaram_tileImage.webp",
             title: "Sagarm: Effect of Ocean Acidification", 
             date: "2025-10-12",
             description: "A data visualization exploring the effects of ocean acidification.", 
@@ -249,7 +249,7 @@ window.SITE_CONTENT = {
             url: "https://www.behance.net/gallery/246071569/Effect-of-Ocean-Acidification" },
           {
             title: "The House of Belonging: ADHD Ecosystem Map",
-            image: "assets/images/projects/house-of-belonging-tile.png",
+            image: "assets/images/optimized/projects/house-of-belonging-tile.webp",
             date: "2026-11-04",
             status: "In Progress",
             cardLabel: "Ecosystem Mapping",
@@ -265,7 +265,7 @@ window.SITE_CONTENT = {
           },
           {
             title: "ADHD, after childhood: A data-led look at adult ADHD",
-            image: "assets/images/projects/ADHDReseach.jpg",
+            image: "assets/images/optimized/projects/ADHDReseach.webp",
             date: "2026-11-04",
             status: "In Progress",
             cardLabel: "Adult ADHD Research",
@@ -297,7 +297,7 @@ window.SITE_CONTENT = {
         date: "Aug 9, 2026",
         // TODO: replace the profile URL with this article's direct URL.
         url: "https://medium.com/@asawarisakharkar2000",
-        image: "assets/images/medium_imges/e257b2a72d0a35f8c6dfb072447f3f22.jpg",
+        image: "assets/images/optimized/medium_imges/e257b2a72d0a35f8c6dfb072447f3f22.webp",
       },
       {
         title: "The diffrences in design POV and strategy POV",
@@ -305,7 +305,7 @@ window.SITE_CONTENT = {
         date: "July 12, 2026",
         // TODO: replace the profile URL with this article's direct URL.
         url: "https://medium.com/@asawarisakharkar2000",
-        image: "assets/images/medium_imges/0_aGJIN3s4E_CcSgUX.webp",
+        image: "assets/images/optimized/medium_imges/0_aGJIN3s4E_CcSgUX.webp",
       },
       {
         title: "10 Practices that helped me in my UX Summer Internship this year",
@@ -313,7 +313,7 @@ window.SITE_CONTENT = {
         date: "June 27, 2026",
         // TODO: replace the profile URL with this article's direct URL.
         url: "https://medium.com/@asawarisakharkar2000",
-        image: "assets/images/medium_imges/c893f0c327a7ac9697d56e08f8285203.jpg",
+        image: "assets/images/optimized/medium_imges/c893f0c327a7ac9697d56e08f8285203.webp",
       },
     ],
   },
@@ -418,7 +418,7 @@ window.SITE_CONTENT = {
   fashion: {
     heading: "About Me",
     greeting: "Hi, I'm Asawari.",
-    aboutImage: "assets/images/portrait/Group 19.png",
+    aboutImage: "assets/images/optimized/portrait/Group 19.webp",
     aboutImageAlt: "Portrait of Asawari",
     paragraphs: [
       "I'm an information designer finishing my master's at MIT Institute of Design in Pune. Before that I spent two years as a UI developer building e-learning modules for pharmaceutical companies, so I've lived on both sides of the design-to-code handoff.",
@@ -432,138 +432,138 @@ window.SITE_CONTENT = {
     books: [
       {
         title: "The Creative Act: A Way of Being",
-        image: "assets/images/book-covers/image.png",
+        image: "assets/images/optimized/book-covers/image.webp",
       },
       {
         title: "The Wedding Dress",
-        image: "assets/images/book-covers/image-1.png",
+        image: "assets/images/optimized/book-covers/image-1.webp",
       },
       {
         title: "The Palace of Illusions",
-        image: "assets/images/book-covers/image-2.png",
+        image: "assets/images/optimized/book-covers/image-2.webp",
       },
       {
         title: "Memoirs of a Geisha",
-        image: "assets/images/book-covers/image-3.png",
+        image: "assets/images/optimized/book-covers/image-3.webp",
       },
       {
         title: "The Alchemist",
-        image: "assets/images/book-covers/image-4.png",
+        image: "assets/images/optimized/book-covers/image-4.webp",
       },
       {
         title: "Deception Point",
-        image: "assets/images/book-covers/image 60.png",
+        image: "assets/images/optimized/book-covers/image 60.webp",
       },
       {
         title: "Harry Potter and the Cursed Child",
-        image: "assets/images/book-covers/image-1a.png",
+        image: "assets/images/optimized/book-covers/image-1a.webp",
       },
       {
         title: "Krishna: Life and Song of the Blue God",
-        image: "assets/images/book-covers/image-2c.png",
+        image: "assets/images/optimized/book-covers/image-2c.webp",
       },
       {
         title: "The Last Queen",
-        image: "assets/images/book-covers/image-3g.png",
+        image: "assets/images/optimized/book-covers/image-3g.webp",
       },
       {
         title: "The Kite Runner",
-        image: "assets/images/book-covers/image-4s.png",
+        image: "assets/images/optimized/book-covers/image-4s.webp",
       },
       {
         title: "The Book of Ichigo Ichie",
-        image: "assets/images/book-covers/image-5.png",
+        image: "assets/images/optimized/book-covers/image-5.webp",
       },
       {
         title: "The Legend of Parshu-Raam",
-        image: "assets/images/book-covers/image-7.png",
+        image: "assets/images/optimized/book-covers/image-7.webp",
       },
       {
         title: "Vishwamitra",
-        image: "assets/images/book-covers/image-8.png",
+        image: "assets/images/optimized/book-covers/image-8.webp",
       },
       {
         title: "Dollar Bahu",
-        image: "assets/images/book-covers/image-9.png",
+        image: "assets/images/optimized/book-covers/image-9.webp",
       },
       {
         title: "Three Thousand Stitches",
-        image: "assets/images/book-covers/image-10.png",
+        image: "assets/images/optimized/book-covers/image-10.webp",
       },
       {
         title: "Mahashweta",
-        image: "assets/images/book-covers/image-11.png",
+        image: "assets/images/optimized/book-covers/image-11.webp",
       },
       {
         title: "Valmiki's Women",
-        image: "assets/images/book-covers/image-12.png",
+        image: "assets/images/optimized/book-covers/image-12.webp",
       },
       {
         title: "Cosmos",
-        image: "assets/images/book-covers/image-14.png",
+        image: "assets/images/optimized/book-covers/image-14.webp",
       },
       {
         title: "Devi Purana",
-        image: "assets/images/book-covers/image-15.png",
+        image: "assets/images/optimized/book-covers/image-15.webp",
       },
       {
         title: "Taiwan Travelogue",
-        image: "assets/images/book-covers/image-16.png",
+        image: "assets/images/optimized/book-covers/image-16.webp",
       },
       {
         title: "Here, There and Everywhere",
-        image: "assets/images/book-covers/image-17.png",
+        image: "assets/images/optimized/book-covers/image-17.webp",
       },
       {
         title: "The Courage to Be Disliked",
-        image: "assets/images/book-covers/image-18.png",
+        image: "assets/images/optimized/book-covers/image-18.webp",
       },
       {
         title: "White Elephant",
-        image: "assets/images/book-covers/image-19.png",
+        image: "assets/images/optimized/book-covers/image-19.webp",
       },
       {
         title: "The Forest of Enchantments",
-        image: "assets/images/book-covers/image-20.png",
+        image: "assets/images/optimized/book-covers/image-20.webp",
       },
       {
         title: "The Diary of a Young Girl",
-        image: "assets/images/book-covers/image-21.png",
+        image: "assets/images/optimized/book-covers/image-21.webp",
       },
       {
         title: "Kaizen",
-        image: "assets/images/book-covers/imagea.png",
+        image: "assets/images/optimized/book-covers/imagea.webp",
       },
       {
         title: "Fooled By Randomness",
-        image: "assets/images/book-covers/image_10.png",
+        image: "assets/images/optimized/book-covers/image_10.webp",
       },
       {
         title: "Verity",
-        image: "assets/images/book-covers/verity.png",
+        image: "assets/images/optimized/book-covers/verity.webp",
       },
       {
         title: "LSC",
-        image: "assets/images/book-covers/LSC.png",
+        image: "assets/images/optimized/book-covers/LSC.webp",
       },
     ],
     // Portrait images scroll horizontally in an auto-moving carousel.
     // Add/remove freely — file names are URL-encoded automatically in main.js.
     photos: [
-      { image: "assets/images/outfits/PXL_20250513_092102550.jpg", alt: "Outfit check" },
-      { image: "assets/images/outfits/PXL_20250702_120640103~2.jpg", alt: "Outfit check" },
-      { image: "assets/images/outfits/PXL_20250704_091924545.jpg", alt: "Outfit check" },
-      { image: "assets/images/outfits/PXL_20250706_072907889.jpg", alt: "Outfit check" },
+      { image: "assets/images/outfits/optimized/PXL_20250513_092102550.webp", alt: "Outfit check" },
+      { image: "assets/images/outfits/optimized/PXL_20250702_120640103~2.webp", alt: "Outfit check" },
+      { image: "assets/images/outfits/optimized/PXL_20250704_091924545.webp", alt: "Outfit check" },
+      { image: "assets/images/outfits/optimized/PXL_20250706_072907889.webp", alt: "Outfit check" },
       { image: "assets/images/outfits/PXL_20250914_093009357.jpg", alt: "Outfit check" },
-      { image: "assets/images/outfits/PXL_20250914_093252510.jpg", alt: "Outfit check" },
-      { image: "assets/images/outfits/PXL_20251121_060315568.jpg", alt: "Outfit check" },
+      { image: "assets/images/outfits/optimized/PXL_20250914_093252510.webp", alt: "Outfit check" },
+      { image: "assets/images/outfits/optimized/PXL_20251121_060315568.webp", alt: "Outfit check" },
       { image: "assets/images/outfits/PXL_20251121_100308571.MP.jpg", alt: "Outfit check" },
-      { image: "assets/images/outfits/PXL_20251219_114134998.MP~2.jpg", alt: "Outfit check" },
-      { image: "assets/images/outfits/PXL_20260414_041024176.MP.jpg", alt: "Outfit check" },
-      { image: "assets/images/outfits/PXL_20260507_063136141.jpg", alt: "Outfit check" },
-      { image: "assets/images/outfits/PXL_20260510_032905458.MP.jpg", alt: "Outfit check" },
-      { image: "assets/images/outfits/PXL_20260525_105654420.jpg", alt: "Outfit check" },
-      { image: "assets/images/outfits/PXL_20260601_080635618.jpg", alt: "Outfit check" },
+      { image: "assets/images/outfits/optimized/PXL_20251219_114134998.MP~2.webp", alt: "Outfit check" },
+      { image: "assets/images/outfits/optimized/PXL_20260414_041024176.MP.webp", alt: "Outfit check" },
+      { image: "assets/images/outfits/optimized/PXL_20260507_063136141.webp", alt: "Outfit check" },
+      { image: "assets/images/outfits/optimized/PXL_20260510_032905458.MP.webp", alt: "Outfit check" },
+      { image: "assets/images/outfits/optimized/PXL_20260525_105654420.webp", alt: "Outfit check" },
+      { image: "assets/images/outfits/optimized/PXL_20260601_080635618.webp", alt: "Outfit check" },
     ],
   },
 

@@ -45,17 +45,18 @@
   const wrap = function (x) { return (((x + N / 2) % N) + N) % N - N / 2; };
 
   let pos = 0;
-  let onScreen = true;
+  let onScreen = false;
   let cardW = 180;
 
   /* Build cards (two faces each so covers never appear mirrored) */
   const makeFace = function (b, back) {
     const img = document.createElement("img");
     img.className = "books-ring__face" + (back ? " books-ring__face--back" : "");
-    img.src = b.src;
     img.alt = back ? "" : b.label;
     img.draggable = false;
     img.decoding = "async";
+    img.loading = "lazy";
+    img.src = b.src;
     return img;
   };
 
@@ -72,7 +73,11 @@
   /* Keep sizes fresh, pause when off-screen */
   const ro = new ResizeObserver(function () { cardW = cards[0].offsetWidth || cardW; });
   ro.observe(stage);
-  const io = new IntersectionObserver(function (entries) { onScreen = entries[0].isIntersecting; });
+  const io = new IntersectionObserver(function (entries) {
+    onScreen = entries[0].isIntersecting;
+    if (onScreen) start();
+    else stop();
+  });
   io.observe(stage);
 
   /* Layout: each card is placed from its distance d to the centre */
@@ -99,25 +104,48 @@
 
   /* Loop with delta time, so speed is the same on every refresh rate */
   let raf = 0;
+  let running = false;
   let last = performance.now();
 
   function frame(now) {
+    if (!running || !onScreen || document.hidden || reduce) {
+      stop();
+      return;
+    }
+
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
 
-    if (onScreen && !document.hidden && !reduce) {
-      pos += AUTO_SPEED * dt;
-      layout();
-    }
+    pos += AUTO_SPEED * dt;
+    layout();
     raf = requestAnimationFrame(frame);
   }
 
+  function start() {
+    if (running || !onScreen || document.hidden || reduce) return;
+    running = true;
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
+  }
+
+  function stop() {
+    if (!running) return;
+    running = false;
+    cancelAnimationFrame(raf);
+  }
+
+  function onVisibilityChange() {
+    if (document.hidden) stop();
+    else start();
+  }
+
   layout();
-  raf = requestAnimationFrame(frame);
+  document.addEventListener("visibilitychange", onVisibilityChange);
 
   window.addEventListener("pagehide", function () {
-    cancelAnimationFrame(raf);
+    stop();
     ro.disconnect();
     io.disconnect();
+    document.removeEventListener("visibilitychange", onVisibilityChange);
   });
 })();
