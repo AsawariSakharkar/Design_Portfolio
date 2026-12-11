@@ -120,7 +120,7 @@
     const distance = Math.hypot(x - last.x, y - last.y);
     if (distance < DENSITY) return;
     const count = Math.min(Math.floor(distance / DENSITY), 20);
-    const overLocket = event.target.closest(".hero-locket") !== null;
+    const overLocket = event.target.closest(".hero-locket, .locket") !== null;
     for (let i = 1; i <= count; i++) {
       const progress = i / count;
       spawn(last.x + (x - last.x) * progress, last.y + (y - last.y) * progress, overLocket);

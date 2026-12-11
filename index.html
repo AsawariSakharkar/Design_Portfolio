@@ -39,9 +39,20 @@
       <!-- ===================== HERO ===================== -->
       <section class="hero hero-replacement" id="hero">
         <div class="hero-replacement-inner">
-          <div class="hero-locket">
-            <img src="assets/images/Group 32.png" alt="Two portraits of Asawari inside an open locket" />
-          </div>
+          <button class="hero-locket" type="button" aria-label="Open treasured memories" aria-haspopup="dialog" aria-controls="locket-dialog">
+            <img src="assets/images/Group 32.png" alt="Two portraits of Asawari inside an open locket" draggable="false" />
+            <span class="hero-locket-sparkle hero-locket-sparkle-one" aria-hidden="true"></span>
+            <span class="hero-locket-sparkle hero-locket-sparkle-two" aria-hidden="true"></span>
+            <span class="hero-locket-sparkle hero-locket-sparkle-three" aria-hidden="true"></span>
+            <span class="hero-locket-sparkle hero-locket-sparkle-four hero-locket-sparkle-white" aria-hidden="true"></span>
+            <span class="hero-locket-sparkle hero-locket-sparkle-five hero-locket-sparkle-white" aria-hidden="true"></span>
+            <span class="hero-locket-sparkle hero-locket-sparkle-six hero-locket-sparkle-white" aria-hidden="true"></span>
+            <span class="hero-locket-sparkle hero-locket-sparkle-seven" aria-hidden="true"></span>
+            <span class="hero-locket-sparkle hero-locket-sparkle-eight hero-locket-sparkle-white" aria-hidden="true"></span>
+            <span class="hero-locket-prompt" aria-hidden="true">
+              <span>Open memories</span>
+            </span>
+          </button>
           <div class="hero-role" aria-live="polite">
             <div class="hero-role-track">
               <span>Engineer turned designer</span>
@@ -72,6 +83,10 @@
           </a>
         </div>
       </section>
+      <dialog class="locket-dialog" id="locket-dialog" aria-label="Treasured memories">
+        <button class="locket-dialog-close" type="button" aria-label="Close memories">&times;</button>
+        <iframe class="locket-dialog-frame" data-src="assets/locket/interactive-locket.html?open=1" title="Interactive memory locket"></iframe>
+      </dialog>
 
       <!-- ===================== PROJECTS ===================== -->
       <section class="projects" id="work">
@@ -223,6 +238,7 @@
     <script src="assets/js/main.js"></script>
     <script src="assets/js/experience-expand.js"></script>
     <script src="assets/js/hero-rotation.js"></script>
+    <script src="assets/js/locket-dialog.js"></script>
     <script src="assets/js/books-ring.js"></script>
     <script src="assets/js/liquid-background.js"></script>
     <script src="assets/js/sparkle-cursor.js"></script>

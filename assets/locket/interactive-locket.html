@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memory Locket</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;min-height:100vh;box-sizing:border-box;padding-bottom:84px;display:grid;place-items:center;overflow:hidden;
+  color:#3A000C;font-family:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:radial-gradient(ellipse at 50% 38%,#F8F0DE 0,#F2E5C5 58%,#E9DAB9 100%)}
+#chain,#chainF{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;fill:none;stroke-linecap:round}
+#chainF{z-index:2}
+#c1{stroke:#4a4741}#c2{stroke:#d9d7ce}#c3{stroke:#fff;opacity:.9}
+.locket{position:relative;z-index:1;display:block;width:min(92vw,700px,calc((100svh - 130px)/1.12));container-type:inline-size;--u:.19231cqw;
+  padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.locket:focus-visible{outline:2px solid #75162E;outline-offset:8px}
+.space{display:block;padding:38% 0 6%}
+.hang{display:block;transform-origin:75% -20%;transform:rotate(0deg)}
+.stage{display:block;position:relative;aspect-ratio:2/1.36;perspective:1600px;transform-style:preserve-3d;transform:translateX(-25%)}
+.base,.lid{position:absolute;top:0;width:50%;height:100%}
+.base{left:50%;transform-style:preserve-3d}
+.sl{position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,#e3e1d8,#7d7a71 60%,#bdbab0)}
+.lid{left:0;transform-style:preserve-3d;transform-origin:100% 50%;transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:conic-gradient(from 25deg at 42% 38%,#f4f2ea,#9b988e 12%,#fff 24%,#a9a69b 38%,#ece9df 52%,#8c897f 66%,#fbfaf5 80%,#aaa69b 92%,#f4f2ea);
+  box-shadow:inset 0 0 0 calc(var(--u)*2) #fff,inset 0 0 0 calc(var(--u)*5) #a5a195,inset 0 0 0 calc(var(--u)*8) #f9f7ef}
+.shell{padding:calc(var(--u)*14)}
+.rim{display:block;width:100%;height:100%;border-radius:50%;padding:calc(var(--u)*9);box-sizing:border-box;background:conic-gradient(from 200deg at 50% 50%,#c9c6bb,#fff 14%,#8f8c82 30%,#e9e6dc 48%,#a9a69b 66%,#fff 84%,#c9c6bb);box-shadow:inset 0 0 0 1px #0003,inset 0 2px 5px #0005}
+.win{position:relative;display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#d9d8dc;
+  border:calc(var(--u)*3) solid #f9f7ef;box-sizing:border-box;box-shadow:inset 0 0 12px #5c554b55}
+.cover{transform:translateZ(calc(var(--u)*-12.7)) rotateY(180deg);background:url("../images/locket/cover.jpg") center/100% 100% no-repeat;box-shadow:inset 0 0 0 1px #0004}
+.bezel{position:absolute;inset:calc(var(--u)*17);border-radius:50%;border:calc(var(--u)*2) solid #f8f5eb;box-shadow:0 0 0 calc(var(--u)*2) #aaa69a,inset 0 0 0 1px #fff}
+.orn{font:calc(var(--u)*56)/1 Georgia,serif;color:#a49b88;text-shadow:1px 2px 1px #fff}
+.mark{position:absolute;bottom:calc(var(--u)*35);font:italic calc(var(--u)*13)/1 Georgia,serif;color:#8e8779}
+.ph,.gl{position:absolute;inset:0;border-radius:50%;overflow:hidden;clip-path:ellipse(50% 50% at 50% 50%)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
+.ph img.in{animation:phIn .9s cubic-bezier(.2,.7,.2,1) both}
+.ph img.out{animation:phOut .9s ease both}
+@keyframes phIn{from{opacity:0;transform:scale(1.14);filter:blur(7px) brightness(1.6)}to{opacity:1;transform:none;filter:none}}
+@keyframes phOut{to{opacity:0;transform:scale(.95)}}
+.gl{pointer-events:none;background:linear-gradient(125deg,#fff5 0%,#fff0 34%,#0000 62%,#0002 100%);box-shadow:inset 0 0 calc(var(--u)*16) calc(var(--u)*1) #0005}
+.gl::after{display:none;content:"";position:absolute;inset:-10% -30%;background:linear-gradient(105deg,transparent 42%,#fffa 50%,transparent 58%);transform:translateX(-110%)}
+.gl.sweep::after{display:block;animation:sweep 1s ease-out}
+@keyframes sweep{to{transform:translateX(110%)}}
+.glint{position:absolute;right:calc(var(--u)*29);top:calc(var(--u)*35);width:calc(var(--u)*7);height:calc(var(--u)*7);border-radius:50%;background:#fff;box-shadow:0 0 10px 4px #fff}
+.hinge{position:absolute;left:calc(50% - var(--u)*8.5);top:calc(50% - var(--u)*75);width:calc(var(--u)*12);height:calc(var(--u)*150);transform:translateZ(3px);
+  display:flex;flex-direction:column;gap:calc(var(--u)*4)}
+.hinge span{flex:42;border-radius:calc(var(--u)*6);
+  background:linear-gradient(90deg,#8b887f,#e9e6dc 35%,#fff 48%,#bdbab0 70%,#8b887f);box-shadow:0 1px 2px #0008}
+.hinge span:nth-child(2){flex:58}
+.leaf{position:absolute;width:calc(var(--u)*16);border-radius:0 calc(var(--u)*6) calc(var(--u)*6) 0;transform:translateZ(1px);z-index:3;
+  background:linear-gradient(180deg,#f1efe6,#b3b0a5);box-shadow:0 1px 2px #0008}
+.lb1,.lb2{left:calc(var(--u)*-4);height:calc(var(--u)*42)}.lb1{top:calc(50% - var(--u)*75)}.lb2{top:calc(50% + var(--u)*33)}
+.ll{right:calc(var(--u)*-4);top:calc(50% - var(--u)*29);height:calc(var(--u)*58);border-radius:calc(var(--u)*6) 0 0 calc(var(--u)*6)}
+/* outer knuckles and plates hug the oval's curve, open or closed (set --c to scale the effect) */
+.hinge span:nth-child(1){transform:translateX(calc(var(--u)*6*var(--c,1))) rotate(calc(13deg*var(--c,1)))}
+.hinge span:nth-child(3){transform:translateX(calc(var(--u)*6*var(--c,1))) rotate(calc(-13deg*var(--c,1)))}
+.lb1{transform:translateZ(1px) translateX(calc(var(--u)*6*var(--c,1))) rotate(calc(13deg*var(--c,1)))}
+.lb2{transform:translateZ(1px) translateX(calc(var(--u)*6*var(--c,1))) rotate(calc(-13deg*var(--c,1)))}
+.bneck{position:absolute;left:calc(50% - var(--u)*10);top:calc(var(--u)*-9);width:calc(var(--u)*20);height:calc(var(--u)*17);transform:translateZ(1px);z-index:3;
+  background:linear-gradient(90deg,#77746b,#f4f2ea 30%,#bdb9ae 62%,#fff 80%,#7d7a71);clip-path:polygon(24% 0,76% 0,100% 100%,0 100%)}
+.bail{position:absolute;left:calc(50% - var(--u)*14);top:calc(var(--u)*-26);width:calc(var(--u)*28);height:calc(var(--u)*28);border-radius:50%;transform:translateZ(2px);z-index:4;
+  background:radial-gradient(circle closest-side,#0000 calc(var(--u)*6.1),#3f3c37 calc(var(--u)*6.3),#9b988e calc(var(--u)*8),#fff calc(var(--u)*10),#cfccc2 calc(var(--u)*11.8),#7f7c73 calc(var(--u)*13.4),#4f4c46 calc(var(--u)*14));
+  box-shadow:0 calc(var(--u)*1.2) calc(var(--u)*2) #0009}
+.bail::after{content:"";position:absolute;inset:calc(var(--u)*2.4);border-radius:50%;border:calc(var(--u)*1.2) solid transparent;
+  border-top-color:#fffd;border-left-color:#fff9;transform:rotate(-15deg)}
+.catch{transform:translateZ(1px);position:absolute;right:calc(var(--u)*-7);top:calc(50% - var(--u)*12);width:calc(var(--u)*15);height:calc(var(--u)*24);border-radius:30% 60% 60% 30%;z-index:3;
+  background:linear-gradient(90deg,#8d8a82,#f4f2ea 45%,#a8a59a);box-shadow:0 1px 3px #000a}
+.eng{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
+.mk{position:absolute;width:0;height:0;left:50%;top:calc(var(--u)*-31)}
+#mEye{top:calc(var(--u)*-12)}
+.bar{position:fixed;left:50%;bottom:max(20px,3vh);z-index:5;display:flex;gap:12px;transform:translateX(-50%)}
+.bar button{display:flex;gap:8px;align-items:center;font:500 12px/1 "Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;border-radius:30px;padding:13px 21px;cursor:pointer;
+  transition:transform .2s,opacity .4s;white-space:nowrap}
+.bar button:hover{transform:translateY(-2px)}.bar button:active{transform:scale(.96)}
+.primary{background:#75162E;color:#F8F0DE;border:1px solid #75162E;box-shadow:0 6px 15px rgb(58 0 12 / 22%)}
+.secondary{background:#F8F0DE;color:#3A000C;border:1px solid #D8C79E;box-shadow:0 5px 13px rgb(58 0 12 / 12%)}
+.bar .opened{display:flex}
+.bar button:focus-visible{outline:2px solid #918a9b;outline-offset:3px}
+@media(max-width:560px){.bar{flex-wrap:wrap;justify-content:center;width:96vw}}
+.memory-caption{position:fixed;top:max(22px,3vh);left:clamp(20px,4vw,48px);z-index:5;box-sizing:border-box;display:grid;gap:.3rem;
+  width:min(34ch,calc(100vw - 120px));margin:0;padding:14px 18px;border:1px solid #D8C79E;border-radius:12px;
+  color:#3A000C;font-size:clamp(16px,2vw,22px);line-height:1.4;text-align:left;text-wrap:balance;
+  background:#F8F0DE;backdrop-filter:blur(8px);box-shadow:0 12px 30px rgb(58 0 12 / 14%);
+  pointer-events:none}
+.memory-caption strong{font-weight:700}
+.memory-caption span{font-size:.82em;font-weight:400}
+</style></head><body>
+<canvas id="chain" aria-hidden="true"></canvas>
+<button class="locket" type="button" aria-expanded="false" aria-label="Open the locket">
+  <span class="space"><span class="hang"><span class="stage">
+    <span class="base">
+      <span class="bneck"></span><span class="bail"></span><span class="catch"></span><span class="leaf lb1"></span><span class="leaf lb2"></span><i class="mk" id="mBail"></i><i class="mk" id="mEye"></i>
+      <span class="face shell bface"><span class="rim"><span class="win"><span class="ph"><img alt="" draggable="false"></span><span class="gl"></span></span></span></span>
+    </span>
+    <span class="lid">
+      <span class="leaf ll"></span>
+      <span class="face shell inner"><span class="rim"><span class="win"><span class="ph"><img alt="" draggable="false"></span><span class="gl"></span></span></span></span>
+      <span class="face cover"></span>
+    </span>
+    <span class="hinge"><span></span><span></span><span></span></span>
+  </span></span></span>
+</button>
+<canvas id="chainF" aria-hidden="true"></canvas>
+<div class="bar">
+  <button id="toggle" class="primary" type="button">Open locket</button>
+  <button id="shuffle" class="secondary opened" type="button" aria-label="Shuffle memories">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 7h3.5a4 4 0 0 1 3.2 1.6l4.6 6.8a4 4 0 0 0 3.2 1.6H21"></path>
+      <path d="m17 13 4 4-4 4"></path>
+      <path d="M3 17h3.5a4 4 0 0 0 3.2-1.6l4.6-6.8A4 4 0 0 1 17.5 7H21"></path>
+      <path d="m17 3 4 4-4 4"></path>
+    </svg>
+    <span>Shuffle memories</span>
+  </button>
+</div>
+<p class="memory-caption"><strong>Memories from my gallery</strong><span>That I treasure, of the people and the moments I hold dear, it is thier support and encouragement that made all my life brighter.</span></p>
+<script src="../images/outfits/locket-images.js"></script>
+<script>
+const $=s=>document.querySelector(s), cl=(x,a=0,b=1)=>Math.min(Math.max(x,a),b);
+const locket=$('.locket'),space=$('.space'),hang=$('.hang'),stage=$('.stage'),lid=$('.lid'),base=$('.base'),
+      inner=$('.inner'),cover=$('.cover'),mBail=$('#mBail');
+const bface=$('.bface');
+locket.addEventListener('contextmenu',event=>event.preventDefault());
+locket.addEventListener('dragstart',event=>event.preventDefault());
+for(const el of [lid,base])for(let i=1;i<=12;i++){const s=document.createElement('i');s.className='sl';s.style.transform=`translateZ(calc(var(--u)*${-i}))`;el.appendChild(s)}
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const autoOpen=new URLSearchParams(location.search).get('open')==='1';
+
+/* ---------- state ---------- */
+let target=autoOpen ? 1 : 0,p=0,v=0; // lid: 0 closed .. 1 open (hinge angle, rate)
+let th=0,om=0;                 // whole locket swinging on its chain (deg, deg/s)
+let push=autoOpen ? 0.45 : 0;   // time left that a fingertip is pushing the lid
+let prev=performance.now();
+const OPEN_TILT=-12;           // open locket's weight shifts left of the bail; true physics ~-35, softened for looks
+const eq=k=>OPEN_TILT*k;       // where gravity settles the locket (closed / open pose)
+
+function toggle(){
+  target=target?0:1; push=.45; om+=target?-7:6;
+  locket.setAttribute('aria-expanded',!!target);
+  locket.setAttribute('aria-label',target?'Close the locket':'Open the locket');
+  $('#toggle').textContent=target?'Close locket':'Open locket';
+  if(!target) document.body.classList.remove('ready');
+}
+if(autoOpen){
+  locket.setAttribute('aria-expanded','true');
+  locket.setAttribute('aria-label','Close the locket');
+  $('#toggle').textContent='Close locket';
+}
+locket.addEventListener('click',toggle);$('#toggle').addEventListener('click',toggle);
+
+/* ---------- pose ---------- */
+function pose(pp,tt,t){
+  const k=cl(pp);
+  stage.style.transform=`translateX(${-25*(1-k)}%)`;
+  lid.style.transform=`rotateY(${180*(1-pp)}deg)`;
+  const dim=`brightness(${1-.4*Math.sin(k*Math.PI)}) drop-shadow(0 ${calm?0:16}px 16px rgb(58 0 12 / 48%))`;  // faces darken edge-on to the light
+  inner.style.filter=cover.style.filter=bface.style.filter=dim;
+  const breeze=calm?0:(Math.sin(t/1100)*.9+Math.sin(t/470)*.2)*(1-.7*k);
+  hang.style.transformOrigin=`${50+25*k}% -20%`;          // pendulum pivots at the bail
+  hang.style.transform=`rotate(${tt+breeze}deg)`;
+}
+
+/* ---------- chain (Verlet rope, fixed at the neck, pinned to the bail) ---------- */
+const NS=16, cv=$('#chain'), cx=cv.getContext('2d'), cvF=$('#chainF'), cf=cvF.getContext('2d'), mEye=$('#mEye'); let dpr=1;
+let rest=[{x:0,y:0},{x:0,y:0}], B=680, chainL=[], chainR=[], seg=0, ra=0;
+const pt=e=>{const r=e.getBoundingClientRect();return{x:r.left,y:r.top}};
+function measure(){          // where the bail sits closed / open
+  dpr=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;cvF.width=cv.width;cvF.height=cv.height;
+  B=locket.getBoundingClientRect().width;
+  pose(0,eq(0),0); rest[0]=pt(mBail);
+  pose(1,eq(1),0); rest[1]=pt(mBail);
+  const anc=r=>({x:.32*B,y:Math.min(r.y-.75*B,-24)});
+  const D=Math.max(...rest.map(r=>Math.hypot(.32*B,r.y-anc(r).y)));
+  seg=D*1.07/NS;
+  const r=lerp(rest[0],rest[1],att(p)),a=anc(r),
+    mk=s=>Array.from({length:NS+1},(_,i)=>({x:r.x+s*a.x*(1-i/NS),y:r.y+(a.y-r.y)*(1-i/NS)}));
+  [chainL,chainR]=[mk(-1),mk(1)].map(a=>a.map(q=>({x:q.x,y:q.y,ox:q.x,oy:q.y})));
+}
+const lerp=(a,b,w)=>({x:a.x+(b.x-a.x)*w,y:a.y+(b.y-a.y)*w});
+const att=pp=>{const w=cl(pp);return w*w*(3-2*w)};
+function relax(c,A,E,dt){
+  const g=2200*B/680*dt*dt;
+  for(let i=1;i<NS;i++){const q=c[i],vx=(q.x-q.ox)*.992,vy=(q.y-q.oy)*.992;q.ox=q.x;q.oy=q.y;q.x+=vx;q.y+=vy+g}
+  for(let it=0;it<18;it++){
+    c[0].x=A.x;c[0].y=A.y;c[NS].x=E.x;c[NS].y=E.y;
+    for(let i=0;i<NS;i++){const a=c[i],b=c[i+1],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1e-6,f=(d-seg)/d*.5;
+      const wa=i?1:0,wb=i+1<NS?1:0,s=wa+wb||1;
+      a.x+=dx*f*2*wa/s;a.y+=dy*f*2*wa/s;b.x-=dx*f*2*wb/s;b.y-=dy*f*2*wb/s}
+  }
+}
+/* jump ring: threads the bail eyelet, hooks the chain's end link. half=true repaints only the right-hand side, which passes in front */
+function jump(g,P,th,s,half){
+  const a=12*s,b=12*s,w=2.8*s,c=3*s+a,T=6.2832;
+  g.save();g.translate(P.x,P.y);g.rotate(th);
+  if(half){g.beginPath();g.rect(-30*s,0,180*s,60*s);g.clip()}
+  [[2.1,'#413e38',1],[1.72,'#a19e93',0],[1.12,'#e4e1d7',0]].forEach(([k,col,sh])=>{
+    g.shadowColor=sh?'#000c':'transparent';g.shadowBlur=sh*5*s;g.shadowOffsetY=sh*2*s;
+    g.lineWidth=w*k;g.strokeStyle=col;g.beginPath();g.ellipse(c,0,a,b,0,0,T);g.stroke()});
+  g.shadowColor='transparent';g.lineWidth=.8*s;g.strokeStyle='#fffe';
+  g.beginPath();g.ellipse(c,-.7*s,a-.4*s,b,0,3.6,5.8);g.stroke();
+  const t=.95,px=c+a*Math.cos(t),py=b*Math.sin(t),nx=Math.cos(t)/a,ny=Math.sin(t)/b,nl=Math.hypot(nx,ny)||1;   // the split in the ring
+  g.lineWidth=.9*s;g.strokeStyle='#17160f';g.beginPath();
+  g.moveTo(px-nx/nl*w*1.05,py-ny/nl*w*1.05);g.lineTo(px+nx/nl*w*1.05,py+ny/nl*w*1.05);g.stroke();
+  g.restore();
+}
+function drawChain(E,A0,A1,P,th){
+  const pts=[...chainL.slice(0,NS),E,...chainR.slice(0,NS).reverse()];
+  pts[0]=A0;pts[pts.length-1]=A1;
+  const s=B/520,K=.68,pitch=6.4*s*K,cum=[0];   // K scales the chain's link size
+  for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y));
+  cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,innerWidth,innerHeight);
+  cf.setTransform(dpr,0,0,dpr,0,0);cf.clearRect(0,0,innerWidth,innerHeight);
+  jump(cx,P,th,s,false);jump(cf,P,th,s,true);
+  const link=(x,y,ang,odd,m)=>{                          // curb chain: flat links alternately twisted
+    cx.save();cx.translate(x,y);cx.rotate(ang+(odd?.42:-.42));
+    cx.shadowColor='#000c';cx.shadowBlur=5*s*K;cx.shadowOffsetY=2*s*K;
+    cx.lineWidth=2.7*s*K;cx.strokeStyle=odd?'#a9a69b':'#d9d7ce';
+    cx.beginPath();cx.ellipse(0,0,5.9*s*m*K,(odd?2.1:3.7)*s*m*K,0,0,6.2832);cx.stroke();
+    cx.shadowColor='transparent';cx.lineWidth=.9*s*K;cx.strokeStyle=odd?'#e9e6dc':'#fff';
+    cx.beginPath();cx.ellipse(-.4*s*K,-.5*s*K,5.5*s*m*K,(odd?1.6:3.2)*s*m*K,0,3.5,5.9);cx.stroke();
+    cx.restore()};
+  let j=0;
+  for(let k=0,d=0;d<cum[cum.length-1];k++,d+=pitch){
+    while(j<pts.length-2&&cum[j+1]<d)j++;
+    const f=(d-cum[j])/((cum[j+1]-cum[j])||1),x=pts[j].x+(pts[j+1].x-pts[j].x)*f,y=pts[j].y+(pts[j+1].y-pts[j].y)*f;
+    link(x,y,Math.atan2(pts[j+1].y-pts[j].y,pts[j+1].x-pts[j].x),k&1,1);
+  }
+}
+
+/* ---------- main loop ---------- */
+function frame(t){
+  let left=Math.min((t-prev)/1000,.05);prev=t;
+  while(left>0){
+    const dt=Math.min(left,1/240);left-=dt;
+    /* lid on its vertical hinge: finger push, friction, hard stop, latch */
+    let a=0;const dir=target?1:-1;
+    if(push>0){push-=dt;if(target?p<.5:p>.5)a+=dir*(target?6.5:6)}
+    else if(Math.abs(v)<.15&&p>.02&&p<.98)a+=dir*3;      // fingertip finishes a stalled lid
+    a-=1.1*v+.12*Math.sign(v)*(Math.abs(v)>.02);
+    if(p>1)a-=1500*(p-1)+38*v;                            // hinge reaches its stop and flexes
+    if(p<0)a-=1500*p+38*v;
+    if(!target&&p<.06)a-=60*p;                            // magnet/latch pulls it shut
+    a+=.35*Math.sin(th*Math.PI/180)*Math.sin(Math.PI*p);  // tilted locket: lid falls downhill
+    const dv=a*dt;v+=dv;p+=v*dt;
+    /* locket on its chain: spring toward gravity pose, lid motion kicks it back */
+    om+=(-(th-eq(cl(p)))*11-om*.9)*dt-3.5*dv;th+=om*dt;
+  }
+  if(calm){p=target;v=om=0;th=eq(p)}
+  pose(p,th,t);
+  const R=lerp(rest[0],rest[1],att(p)), ay=Math.min(R.y-.75*B,-24), U=B/520, P=pt(mEye), nb=chainL[NS-1], nc=chainR[NS-1];
+  let d=Math.atan2((nb.y+nc.y)/2-P.y,(nb.x+nc.x)/2-P.x)+Math.PI/2;   // the jump ring hangs along the chain's pull, free to tilt in the eyelet
+  d=Math.atan2(Math.sin(d),Math.cos(d));ra+=(cl(d,-.6,.6)-ra)*.35;
+  const th2=ra-Math.PI/2, E={x:P.x+Math.cos(th2)*19.2*U,y:P.y+Math.sin(th2)*19.2*U};
+  const A0={x:R.x-.32*B,y:ay},A1={x:R.x+.32*B,y:ay};
+  for(let s=0;s<2;s++){relax(chainL,A0,E,1/120);relax(chainR,A1,E,1/120)}
+  drawChain(E,A0,A1,P,th2);
+  if(target&&p>.97&&Math.abs(v)<.05)document.body.classList.add('ready');
+  requestAnimationFrame(frame);
+}
+addEventListener('resize',()=>{measure();pose(p,th,performance.now())});
+measure();pose(p,th,0);requestAnimationFrame(frame);
+
+/* ---------- photos: shuffle & replace ---------- */
+if (!Array.isArray(window.LOCKET_IMAGE_FILES)) {
+  throw new Error("Locket image list is missing. Run scripts/generate_locket_images.py.");
+}
+const pool=window.LOCKET_IMAGE_FILES.map(file=>new URL(`../images/outfits/${file}`,location.href).href);
+let shown=[0,1],nextSlot=0;
+const slots=[$('.inner .ph'),$('.base .ph')],glass=[$('.inner .gl'),$('.base .gl')];
+slots.forEach((el,k)=>{el.querySelector('img').src=pool[shown[k]]});
+function setPhoto(s,src,delay){
+  setTimeout(()=>{
+    const el=slots[s],old=[...el.children],im=new Image();
+    im.alt='';im.draggable=false;im.src=src;im.className='in';el.appendChild(im);
+    old.forEach(o=>{o.className='out';setTimeout(()=>o.remove(),950)});
+    glass[s].classList.remove('sweep');void glass[s].offsetWidth;glass[s].classList.add('sweep');
+  },delay);
+}
+function showPhoto(slot,index){
+  shown[slot]=index;setPhoto(slot,pool[index],0);
+  om+=(Math.random()<.5?-1:1)*4;                       // the tap nudges the locket
+}
+function shufflePhoto(){
+  const available=pool.map((_,index)=>index).filter(index=>!shown.includes(index));
+  if(!available.length)return;
+  const index=available[Math.floor(Math.random()*available.length)];
+  showPhoto(nextSlot,index);
+  nextSlot=1-nextSlot;
+}
+$('#shuffle').addEventListener('click',shufflePhoto);
+</script>
+<script src="../js/sparkle-cursor.js"></script>
+</body></html>

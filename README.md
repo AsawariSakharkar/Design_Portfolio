@@ -67,6 +67,13 @@ See `assets/images/README.md`. Short version: drop your file in
 `assets/images/`, then point to it in `content.js`. For the resume, add your
 PDF at `assets/resume.pdf`.
 
+### Locket photos
+
+Drop supported image files (`.avif`, `.bmp`, `.gif`, `.jpeg`, `.jpg`, `.png`,
+`.svg`, or `.webp`) into `assets/images/outfits/`. The GitHub Pages workflows
+generate the locket image list on deployment. To include newly added images
+when previewing locally, run `python scripts/generate_locket_images.py`.
+
 ## Run locally
 
 Any static server works. From the project root:
