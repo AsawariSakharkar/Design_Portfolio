@@ -197,12 +197,15 @@
       var isUiCategory = categoryTitle.indexOf("ui case studies") !== -1;
       var isResearchCategory = categoryTitle.indexOf("research") !== -1 ||
         categoryTitle.indexOf("data visualization") !== -1;
+      var isPhysicalProductCategory = categoryTitle.indexOf("physical product") !== -1;
       (category.items || []).forEach(function (item) {
         var filterCategory = isResearchCategory
           ? "Research & Data Visualization"
           : isUiCategory
             ? "Development"
-            : "UX";
+            : isPhysicalProductCategory
+              ? "Physical Product"
+              : "UX";
         var filters = item.categories || [filterCategory];
         if (!isResearchCategory && !isUiCategory && /research/i.test(item.role || "")) {
           filters = filters.concat("Research");
@@ -211,7 +214,9 @@
           ? "ui"
           : isResearchCategory
             ? "dv"
-            : "ux";
+            : isPhysicalProductCategory
+              ? "physical"
+              : "ux";
         projects.push({ item: item, group: category.title, category: folderCategory, filters: filters });
       });
     });
@@ -222,6 +227,8 @@
     }
 
     projects.sort(function (a, b) {
+      if (a.item.gridBefore === b.item.title) return -1;
+      if (b.item.gridBefore === a.item.title) return 1;
       if (a.item.latest !== b.item.latest) return a.item.latest ? -1 : 1;
       if (!a.item.date && !b.item.date) return 0;
       if (!a.item.date) return 1;
@@ -306,6 +313,7 @@
       { id: "ux", label: "UX" },
       { id: "ui", label: "UI" },
       { id: "dv", label: "Research & Data Visualization" },
+      { id: "physical", label: "Physical Product" },
     ];
     var tabList = folder.querySelector(".folder__tabs");
     var tabPanel = panel;

@@ -103,7 +103,7 @@ window.SITE_CONTENT = {
     // is known. Undated projects remain in the final, explicitly labelled
     // milestone instead of being assigned a date.
     timeline: {
-      filters: ["All", "UX", "Research", "Research & Data Visualization", "Ecosystem Mapping", "Development"],
+      filters: ["All", "UX", "Research", "Research & Data Visualization", "Physical Product", "Ecosystem Mapping", "Development"],
     },
     // Each category has a subtitle and a live case-study count.
     categories: [
@@ -278,6 +278,21 @@ window.SITE_CONTENT = {
             // solution: "A scroll-through data story about ADHD beyond childhood",
             // impact: "Making adult ADHD research easier to understand through a clear visual narrative",
             page: "case-studies/ADHD, after childhood ver2.html",
+          },
+        ],
+      },
+      {
+        title: "Physical Product",
+        items: [
+          {
+            title: "Sense Shift: An Empathy Kit",
+            image: "assets/images/optimized/projects/sense-shift-tile.webp",
+            gridBefore: "Universal Calculator",
+            description: "A physical empathy kit designed to help people experience and understand different perspectives.",
+            tags: ["Empathy", "Physical Product", "Inclusive Design"],
+            role: "Product Designer",
+            problem: "Helping people build empathy through an accessible, tactile experience",
+            url: "https://www.behance.net/gallery/247965495/Sense-Shift-An-Empathy-Kit",
           },
         ],
       },
