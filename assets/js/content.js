@@ -117,7 +117,7 @@ window.SITE_CONTENT = {
             description: "An external brain for adults with ADHD, helping with the mundane tasks that drain them.",
             tags: ["ADHD", "Executive Function", "UX Design", "Inclusive Design"],
             role: "UX Designer",
-            page: "case-studies/needs-not-labels.html",
+            url: "https://www.behance.net/gallery/259589821/Seed-An-external-brain-for-adults-with-ADHD",
           },
           {
             image: "assets/images/optimized/projects/hr-system-tile.webp",
